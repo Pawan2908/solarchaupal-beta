@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Chaupal — Invest Smart. Save for 25 Years. | Haryana &amp; Delhi NCR</title>
+  <!-- Non-blocking Google Fonts with clean system-ui fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ===================================================================== */
+    /* 1. DESIGN TOKENS & RESET (100% Pure Inline CSS — Zero External Deps)  */
+    /* ===================================================================== */
+    :root {
+      --bg: #FAF9F5;
+      --surface: #FFFFFF;
+      --forest: #0F2922;
+      --forest-mid: #163B31;
+      --forest-dark: #0A1E18;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --amber-soft: #FEF3C7;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --subtle: #64748B;
+      --border: #E2E8F0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      margin: 0;
+      line-height: 1.25;
+    }
+    p { margin: 0; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; width: 100%; }
+    .hindi-font { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+
+    /* ===================================================================== */
+    /* 2. PASSCODE GATE                                                      */
+    /* ===================================================================== */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 41, 34, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lock-card {
+      background: var(--surface);
+      border-radius: 24px;
+      max-width: 430px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill-emerald { background: #D1FAE5; color: #065F46; }
+    .pill-amber { background: #FEF3C7; color: #92400E; }
+    .pill-blue { background: #DBEAFE; color: #1E40AF; }
+    .pill-rose { background: #FFE4E6; color: #9F1239; }
+    .pill-purple { background: #EDE9FE; color: #5B21B6; }
+    .pill-dark { background: var(--forest); color: #FDE68A; }
+
+    /* ===================================================================== */
+    /* 3. HEADER, RIBBON & TWO-TIER NAVIGATION                               */
+    /* ===================================================================== */
+    .top-ribbon {
+      background: var(--amber);
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 0;
+    }
+    .ribbon-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--forest);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--amber);
+      box-shadow: 0 6px 20px rgba(15, 41, 34, 0.18);
+    }
+    .header-tier1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 0;
+    }
+    .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: #FCD34D; font-weight: 600; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .loc-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--forest-mid);
+      color: #ECFDF5;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 240px;
+    }
+    .loc-pill-btn:hover { background: #1E4D40; }
+    .loc-pill-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--forest-mid);
+      color: #ECFDF5;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .lock-btn:hover { background: #1E4D40; }
+
+    /* Tier 2: All 6 Sections Permanently Visible */
+    .header-tier2 {
+      background: #12332A;
+      border-top: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 8px 0;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 768px) {
+      .nav-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      background: rgba(22, 59, 49, 0.72);
+      color: #D1FAE5;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      min-width: 0;
+    }
+    .nav-btn:hover { background: #1C4A3D; color: #FFFFFF; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #FBBF24, #D97706);
+      color: var(--forest);
+      border-color: #F59E0B;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.38);
+    }
+    .nav-btn span.lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .soon-tag {
+      background: #F59E0B;
+      color: var(--forest);
+      font-size: 8px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .nav-btn.active .soon-tag { background: var(--forest); color: #FDE68A; }
+
+    /* Pin / District Bar & Error Bar */
+    .location-bar {
+      background: var(--forest-mid);
+      border-top: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 12px 0;
+    }
+    .location-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pin-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pin-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 4px 8px;
+    }
+    .pin-box.invalid { border-color: var(--rose); background: var(--rose-soft); }
+    .pin-input {
+      width: 78px;
+      border: none;
+      outline: none;
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--ink);
+    }
+    .district-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 100%;
+    }
+    .pin-error-bar {
+      background: var(--rose);
+      color: #FFFFFF;
+      padding: 10px 0;
+      font-size: 12px;
+    }
+    .pin-error-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .context-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      font-size: 12px;
+    }
+    .context-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 4. COMMON LAYOUT, CARDS, BUTTONS, INPUTS                              */
+    /* ===================================================================== */
+    main { padding: 26px 0 48px; flex: 1; }
+    .stack-lg { display: flex; flex-direction: column; gap: 28px; }
+    .stack-md { display: flex; flex-direction: column; gap: 18px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-dark {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .card-soft {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-calc { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; align-items: start; }
+    }
+    .grid-calc { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--forest); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--forest-mid); }
+    .btn-amber { background: var(--amber); color: var(--forest); }
+    .btn-amber:hover:not(:disabled) { background: #FBBF24; }
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
+    .btn-outline { background: #FFFFFF; color: var(--ink); border-color: #CBD5E1; }
+    .btn-outline:hover:not(:disabled) { background: #F8FAFC; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .input-field:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+    input[type='range'] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 41, 34, 0.3);
+      cursor: pointer;
+    }
+
+    /* Sub-Tabs & Tables */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+    }
+    .subtab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .subtab-btn:hover { background: #F1F5F9; color: var(--ink); }
+    .subtab-btn.active { background: var(--forest); color: #FFFFFF; }
+    .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: #FFFFFF; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
+    th { background: #F8FAFC; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+
+    /* ===================================================================== */
+    /* 5. CONTINUOUS VIDEO THEATER & ANIMATIONS                              */
+    /* ===================================================================== */
+    .theater-wrap {
+      background: linear-gradient(180deg, #071A16 0%, #0F2922 65%, #020617 100%);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stage-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 41, 34, 0.62);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+      text-align: center;
+      color: #FFFFFF;
+      z-index: 10;
+    }
+    .big-play-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: none;
+      background: var(--amber);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+    .powercut-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 6;
+      background: rgba(15, 23, 42, 0.9);
+      color: #FFFFFF;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .powercut-btn.on { background: var(--rose); border-color: #FDA4AF; }
+    .seg-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .seg-track {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+      border: none;
+      padding: 0;
+    }
+    .seg-fill { height: 100%; background: var(--amber); width: 0%; transition: width 0.06s linear; }
+    .subtitle-box {
+      background: rgba(2, 6, 23, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #FFFFFF;
+    }
+    .eq-wrap {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      padding: 2px 8px;
+      background: var(--forest);
+      border-radius: 999px;
+    }
+    .eq-bar { width: 3px; height: 4px; background: var(--amber); border-radius: 99px; }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqB 0.5s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqB 0.42s ease-in-out 0.1s infinite; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqB 0.58s ease-in-out 0.2s infinite; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqB 0.48s ease-in-out 0.14s infinite; }
+    @keyframes eqB { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+    @keyframes dashFlow { to { stroke-dashoffset: -28; } }
+    @keyframes fanSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .flow-line { stroke-dasharray: 8 6; animation: dashFlow 0.85s linear infinite; }
+    .fan-blades { transform-origin: 368px 186px; }
+    .fan-on { animation: fanSpin 0.9s linear infinite; }
+
+    /* Footer & Toast */
+    .site-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--forest);
+      color: #FFFFFF;
+      border: 1px solid #10B981;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 92vw;
+    }
+    details summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PRIVATE BETA PASSCODE GATE (Passcode: NCR2026)                     -->
+  <!-- ===================================================================== -->
+  <div id="lock-screen" class="lock-overlay">
+    <div class="lock-card">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="9.5" r="4.5" fill="#0F2922" />
+            <path d="M4.5 19.5L16 13.5L27.5 19.5" stroke="#0F2922" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M8.5 19.5V27M23.5 19.5V27M5.5 27H26.5" stroke="#0F2922" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <span class="pill pill-emerald">Private Beta Preview</span>
+          <h1 style="font-size:22px; margin-top:4px; color:#0F2922;">Solar Chaupal</h1>
+          <p style="font-size:12px; font-weight:700; color:#B45309;">Invest Smart. Save for 25 Years.</p>
+        </div>
+      </div>
+
+      <p style="font-size:13.5px; color:#475569;">
+        Unbiased residential rooftop solar guide, subsidy &amp; 7% EMI calculator, and quote auditor for <strong>all 22 districts of Haryana, Delhi NCT &amp; UP NCR</strong>.
+      </p>
+
+      <form id="unlock-form" class="stack-sm">
+        <label for="passcode-input" style="font-size:11px; font-weight:800; text-transform:uppercase; color:#64748B;">
+          Enter Invite Passcode
+        </label>
+        <div style="position:relative;">
+          <input
+            id="passcode-input"
+            type="password"
+            autocomplete="off"
+            placeholder="NCR2026"
+            class="input-field"
+            style="font-family:monospace; letter-spacing:2px; text-transform:uppercase; padding-right:64px;"
+          />
+          <button
+            type="button"
+            id="toggle-pass-btn"
+            style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; font-size:12px; font-weight:700; color:#64748B; padding:4px 8px;"
+          >
+            Show
+          </button>
+        </div>
+        <p id="passcode-error" class="hidden" style="font-size:12px; font-weight:700; color:#E11D48;">
+          Invalid passcode. Please enter <strong>NCR2026</strong> to unlock.
+        </p>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:13px;">
+          Unlock Solar Chaupal →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN APPLICATION SHELL                                             -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden" style="min-height:100vh; display:flex; flex-direction:column;">
+
+    <!-- TOP LIVE COUNTDOWN RIBBON -->
+    <div class="top-ribbon">
+      <div class="container ribbon-inner">
+        <span>☀ PM Surya Ghar Subsidy (up to ₹78,000) for On-Grid &amp; Grid-Interactive DCR Hybrid — Active till 31 March 2027</span>
+        <span id="countdown-pill" class="pill pill-dark" style="font-family:monospace;">⏳ — days left</span>
+      </div>
+    </div>
+
+    <!-- REFINED TWO-TIER STICKY HEADER (ALL 6 OPTIONS PERMANENTLY VISIBLE) -->
+    <header class="site-header">
+      <!-- TIER 1 -->
+      <div class="container header-tier1">
+        <button type="button" id="brand-home-btn" class="brand-btn">
+          <div class="brand-mark" style="width:38px; height:38px;">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="9.5" r="4.5" fill="#0F2922" />
+              <path d="M4.5 19.5L16 13.5L27.5 19.5" stroke="#0F2922" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M8.5 19.5V27M23.5 19.5V27M5.5 27H26.5" stroke="#0F2922" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Solar Chaupal</div>
+            <div class="brand-sub">Invest Smart. Save for 25 Years.</div>
+          </div>
+        </button>
+
+        <div class="header-actions">
+          <button type="button" id="location-pill-btn" class="loc-pill-btn">
+            <span style="color:#FBBF24;">📍</span>
+            <span id="location-pill-text" class="loc-pill-text">Gurugram • DHBVN • 122001</span>
+            <span>▾</span>
+          </button>
+          <button type="button" id="relock-btn" class="lock-btn" title="Lock Private Beta">
+            🔒 <span>Lock</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TIER 2: ALL 6 MAIN SECTIONS PERMANENTLY VISIBLE -->
+      <nav aria-label="Main Navigation" class="header-tier2">
+        <div class="container nav-grid">
+          <button type="button" data-nav="know" class="nav-btn active">
+            <span>☀️</span><span class="lbl">Know Before You Invest</span>
+          </button>
+          <button type="button" data-nav="calculator" class="nav-btn">
+            <span>₹</span><span class="lbl">Cost &amp; Vendors</span>
+          </button>
+          <button type="button" data-nav="battery" class="nav-btn">
+            <span>⚡</span><span class="lbl">AC on Battery</span>
+          </button>
+          <button type="button" data-nav="audit" class="nav-btn">
+            <span>✓</span><span class="lbl">Quote Auditor</span>
+          </button>
+          <button type="button" data-nav="cleaning" class="nav-btn">
+            <span>✦</span><span class="lbl">Cleaning &amp; AMC</span><span class="soon-tag">SOON</span>
+          </button>
+          <button type="button" data-nav="support" class="nav-btn">
+            <span>☎</span><span class="lbl">Support &amp; Helplines</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- COLLAPSIBLE PIN CODE & 22-DISTRICT BAR -->
+      <div id="location-bar" class="location-bar hidden">
+        <div class="container location-bar-inner">
+          <div class="pin-group">
+            <span style="font-size:11px; font-weight:800; color:#FCD34D; text-transform:uppercase;">Pin &amp; District:</span>
+            <div id="pin-input-wrap" class="pin-box">
+              <label for="pin-input" style="font-size:11px; font-weight:700; color:#64748B;">Pin</label>
+              <input id="pin-input" type="text" inputmode="numeric" maxlength="6" value="122001" placeholder="122001" class="pin-input" />
+            </div>
+            <select id="district-select" aria-label="Select Haryana District or NCR Region" class="district-select"></select>
+          </div>
+          <button type="button" id="close-location-bar" class="btn btn-amber btn-sm">Done ✓</button>
+        </div>
+      </div>
+
+      <!-- STRICT PIN CODE ERROR BANNER -->
+      <div id="pin-error-bar" class="pin-error-bar hidden">
+        <div class="container pin-error-inner">
+          <div>
+            <strong id="pin-error-msg">Invalid 6-digit Pin Code.</strong>
+            <span style="opacity:0.92; margin-left:4px;">Valid: All 22 Haryana Districts (121–127, 131–136), Delhi NCT (110001–110099), UP NCR (201001–201318).</span>
+          </div>
+          <button type="button" id="autofix-pin-btn" class="btn btn-sm" style="background:#FFFFFF; color:#BE123C;">
+            Auto-Fix Pin (122001)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- DYNAMIC TOP CONTEXT HEADING BANNER -->
+    <div class="context-bar">
+      <div class="container context-inner">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <strong id="ctx-section-name" style="color:#0F2922;">Know Before You Invest · Compare Solar Systems</strong>
+          <span style="color:#CBD5E1;">•</span>
+          <span id="ctx-location-name" style="font-weight:600; color:#334155;">Gurugram (122001), Haryana</span>
+          <span id="ctx-discom-badge" class="pill pill-emerald" style="font-family:monospace;">DHBVN</span>
+        </div>
+        <span id="ctx-subsidy-pill" class="pill pill-emerald">Active Subsidy: Up to ₹78,000 (PM Surya Ghar)</span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT                                                        -->
+    <!-- =================================================================== -->
+    <main>
+      <div class="container">
+
+        <!-- =============================================================== -->
+        <!-- SECTION 1 (USP): KNOW BEFORE YOU INVEST                         -->
+        <!-- =============================================================== -->
+        <section id="sec-know" class="app-sec stack-lg">
+          <div class="stack-sm" style="max-width:760px;">
+            <span class="pill pill-emerald" style="align-self:flex-start;">25-Year Savings Investment Guide</span>
+            <h1 style="font-size:clamp(24px, 4vw, 34px); color:#0F2922;">Know Before You Invest</h1>
+            <p style="font-size:14.5px; color:#475569;">
+              Treat rooftop solar as a high-return home asset, not an expense. Compare all 3 solar systems, watch continuous real-life Hindi stories, inspect 5 panel types, and understand installation &amp; subsidy rules clearly.
+            </p>
+          </div>
+
+          <!-- 5 Clean Visual Icon Sub-Tabs (NO 1a/1b numbering) -->
+          <div class="subtab-bar">
+            <button type="button" data-ksub="systems" class="kbyi-top-btn subtab-btn active"><span>⚖️</span><span>Compare Solar Systems</span></button>
+            <button type="button" data-ksub="videos" class="kbyi-top-btn subtab-btn"><span>🎬</span><span>Real-Life Video Stories</span></button>
+            <button type="button" data-ksub="panels" class="kbyi-top-btn subtab-btn"><span>☀️</span><span>5 Solar Panel Types</span></button>
+            <button type="button" data-ksub="parts" class="kbyi-top-btn subtab-btn"><span>🛠️</span><span>10 Parts, Install &amp; Roof</span></button>
+            <button type="button" data-ksub="subsidy" class="kbyi-top-btn subtab-btn"><span>🏦</span><span>2026–27 Subsidies &amp; 7% Loan</span></button>
+          </div>
+
+          <!-- SUB-TAB 1: COMPARE SOLAR SYSTEMS -->
+          <div id="ksub-systems" class="kbyi-pane stack-md">
+            <div id="systems-hero-grid" class="grid-3"></div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Comparison Factor</th>
+                    <th style="color:#065F46;">On-Grid Solar</th>
+                    <th style="color:#1E40AF;">Hybrid Solar (LiFePO4)</th>
+                    <th style="color:#92400E;">Off-Grid Solar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Generation &amp; Storage</strong></td>
+                    <td>Powers home directly &amp; exports extra units to DISCOM grid via Bi-Directional Net Meter.</td>
+                    <td>Powers home, charges Lithium battery bank &amp; exports surplus to grid.</td>
+                    <td>100% standalone generation stored in batteries; zero grid connection.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Works in Power Cuts?</strong></td>
+                    <td>No — pauses automatically for lineman safety (anti-islanding).</td>
+                    <td><strong style="color:#1E40AF;">Yes</strong> — instant backup via LiFePO4 battery.</td>
+                    <td><strong style="color:#92400E;">Yes</strong> — runs 24×7 independent of utility lines.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>1.5 Ton AC Suitability</strong></td>
+                    <td>Runs smoothly while grid is ON (3–5 kW).</td>
+                    <td><strong style="color:#065F46;">Runs even in power cuts</strong> (5 kVA Hybrid + 5 kWh LFP).</td>
+                    <td>Requires 5 kVA+ inverter &amp; large battery bank.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>PM Surya Ghar Subsidy</strong></td>
+                    <td><strong style="color:#065F46;">Yes</strong> — ₹30k / ₹60k / ₹78k (+ State top-up).</td>
+                    <td><strong style="color:#065F46;">Yes</strong> — on DCR solar+inverter (battery separate).</td>
+                    <td><strong style="color:#BE123C;">No</strong> (requires grid-connected net meter).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Best Use Case</strong></td>
+                    <td>Urban homes with steady power &amp; fastest ~3.5-yr payback.</td>
+                    <td>NCR sectors with 2–4 hr cuts needing WFH &amp; AC backup.</td>
+                    <td>Farmhouses &amp; outer Haryana plots without grid lines.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 30-Second Smart System Finder -->
+            <div class="card stack-md" style="border-color:#A7F3D0;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                  <span style="font-size:11px; font-weight:800; color:#B45309; text-transform:uppercase;">30-Second Smart System Finder</span>
+                  <h2 style="font-size:19px; color:#0F2922; margin-top:2px;">Find Your Ideal Solar Setup in 3 Clicks</h2>
+                </div>
+                <span id="finder-match-pill" class="pill pill-emerald">Recommended: On-Grid Solar</span>
+              </div>
+
+              <div class="grid-3">
+                <div class="stack-sm">
+                  <strong style="font-size:12px;">1. Daily power cuts in your area?</strong>
+                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+                    <button type="button" data-fcut="rare" class="fcut-btn btn btn-sm btn-primary">Rare</button>
+                    <button type="button" data-fcut="daily" class="fcut-btn btn btn-sm btn-outline">2–4 hrs</button>
+                    <button type="button" data-fcut="nogrid" class="fcut-btn btn btn-sm btn-outline">No Grid</button>
+                  </div>
+                </div>
+                <div class="stack-sm">
+                  <strong style="font-size:12px;">2. Want Govt Subsidy?</strong>
+                  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px;">
+                    <button type="button" data-fsub="yes" class="fsub-btn btn btn-sm btn-primary">Yes, Must Have</button>
+                    <button type="button" data-fsub="no" class="fsub-btn btn btn-sm btn-outline">Not Needed</button>
+                  </div>
+                </div>
+                <div class="stack-sm">
+                  <strong style="font-size:12px;">3. Monthly Electricity Bill?</strong>
+                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+                    <button type="button" data-fbill="3500" class="fbill-btn btn btn-sm btn-primary">₹3k–5k</button>
+                    <button type="button" data-fbill="7000" class="fbill-btn btn btn-sm btn-outline">₹5k–9k</button>
+                    <button type="button" data-fbill="12000" class="fbill-btn btn btn-sm btn-outline">₹10k+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:14px; padding:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                <p id="finder-verdict-box" style="font-size:13.5px; color:#064E3B; flex:1; min-width:220px;"></p>
+                <button type="button" id="finder-jump-btn" class="btn btn-primary btn-sm">Load in Calculator →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: REAL-LIFE VIDEO STORIES (CONTINUOUS AUTO-PLAY ENGINE) -->
+          <div id="ksub-videos" class="kbyi-pane hidden stack-md">
+            <div id="story-selector-grid" class="grid-4"></div>
+
+            <div class="card" style="padding:0; overflow:hidden;">
+              <div style="padding:14px 18px; background:#F8FAFC; border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                <div>
+                  <span id="vid-story-tag" style="font-size:11px; font-weight:800; color:#B45309; text-transform:uppercase;">Story 1 • On-Grid System</span>
+                  <h2 id="vid-story-title" style="font-size:17px; color:#0F2922; margin-top:2px;">Sharma Ji ka 3-BHK (On-Grid System)</h2>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <span id="vid-audio-badge" class="pill pill-emerald">🔊 Continuous Video Ready</span>
+                  <div id="vid-eq" class="eq-wrap">
+                    <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                  </div>
+                  <span id="vid-clock" class="pill pill-dark" style="font-family:monospace;">0:00 / 0:35</span>
+                </div>
+              </div>
+
+              <div class="theater-wrap">
+                <div class="stage-box">
+                  <svg viewBox="0 0 680 280" style="width:100%; height:auto; display:block; background:#0F172A;">
+                    <defs>
+                      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0C4A6E" />
+                        <stop offset="100%" stop-color="#0F172A" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="680" height="236" fill="url(#skyGrad)" />
+                    <rect x="0" y="236" width="680" height="44" fill="#0F172A" />
+                    <line x1="0" y1="236" x2="680" y2="236" stroke="#334155" stroke-width="2" />
+
+                    <!-- Sun & Rays -->
+                    <circle cx="70" cy="52" r="22" fill="#F59E0B" />
+                    <circle cx="70" cy="52" r="32" fill="#F59E0B" opacity="0.22" />
+                    <line x1="96" y1="68" x2="184" y2="94" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 5" />
+                    <line x1="88" y1="78" x2="156" y2="104" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 5" opacity="0.7" />
+
+                    <!-- House -->
+                    <rect x="130" y="128" width="305" height="108" rx="8" fill="#1E293B" stroke="#475569" stroke-width="2" />
+                    <polygon points="114,130 282,74 450,130" fill="#334155" stroke="#64748B" stroke-width="2" />
+
+                    <!-- Panels -->
+                    <g id="comp-panels">
+                      <g transform="translate(182,86) rotate(-13)">
+                        <rect x="0" y="0" width="104" height="26" rx="4" fill="#0284C7" stroke="#38BDF8" stroke-width="2" />
+                        <line x1="35" y1="0" x2="35" y2="26" stroke="#7DD3FC" stroke-width="1" />
+                        <line x1="70" y1="0" x2="70" y2="26" stroke="#7DD3FC" stroke-width="1" />
+                        <line x1="0" y1="13" x2="104" y2="13" stroke="#7DD3FC" stroke-width="1" />
+                      </g>
+                      <text x="282" y="120" text-anchor="middle" fill="#E2E8F0" font-size="9.5" font-weight="700">SOLAR PANELS (DC)</text>
+                    </g>
+
+                    <!-- DCDB -->
+                    <g id="comp-dcdb">
+                      <rect x="142" y="140" width="44" height="24" rx="5" fill="#0F172A" stroke="#F59E0B" stroke-width="2" />
+                      <text x="164" y="155" text-anchor="middle" fill="#FDE68A" font-size="8" font-weight="800">DCDB</text>
+                    </g>
+
+                    <!-- Inverter -->
+                    <g id="comp-inverter">
+                      <rect x="142" y="176" width="66" height="46" rx="6" fill="#0F172A" stroke="#10B981" stroke-width="2" />
+                      <text x="175" y="196" text-anchor="middle" fill="#6EE7B7" font-size="8.5" font-weight="800">INVERTER</text>
+                      <circle cx="175" cy="210" r="4.5" fill="#10B981" />
+                    </g>
+
+                    <!-- Battery -->
+                    <g id="comp-battery">
+                      <rect x="228" y="158" width="66" height="64" rx="7" fill="#0F172A" stroke="#A855F7" stroke-width="2" />
+                      <rect x="251" y="152" width="20" height="6" rx="2" fill="#A855F7" />
+                      <rect x="235" y="170" width="52" height="34" rx="4" fill="#9333EA" />
+                      <text x="261" y="191" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">92%</text>
+                      <text x="261" y="216" text-anchor="middle" fill="#E9D5FF" font-size="7.5" font-weight="700">LFP BATTERY</text>
+                    </g>
+
+                    <!-- Home Load -->
+                    <g id="comp-home">
+                      <rect x="316" y="140" width="106" height="86" rx="7" fill="#0F172A" stroke="#475569" stroke-width="1.5" />
+                      <rect id="svg-ac-badge" x="324" y="148" width="90" height="19" rx="4" fill="#38BDF8" />
+                      <text id="svg-ac-label" x="369" y="161" text-anchor="middle" fill="#0F172A" font-size="8.5" font-weight="800">1.5T AC • ON</text>
+                      <g id="svg-fan" class="fan-blades fan-on">
+                        <circle cx="368" cy="186" r="3" fill="#F8FAFC" />
+                        <line x1="355" y1="186" x2="381" y2="186" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="368" y1="173" x2="368" y2="199" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" />
+                      </g>
+                      <text id="svg-home-status" x="369" y="218" text-anchor="middle" fill="#34D399" font-size="8" font-weight="800">HOME RUNNING</text>
+                    </g>
+
+                    <!-- Net Meter & Grid -->
+                    <g id="comp-netmeter">
+                      <rect x="460" y="170" width="64" height="44" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="2" />
+                      <text x="492" y="187" text-anchor="middle" fill="#7DD3FC" font-size="7.5" font-weight="800">NET METER</text>
+                      <text id="svg-discom-txt" x="492" y="203" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700">DHBVN</text>
+                    </g>
+                    <g id="svg-grid-pole">
+                      <line x1="600" y1="74" x2="600" y2="236" stroke="#94A3B8" stroke-width="5" />
+                      <line x1="570" y1="96" x2="630" y2="96" stroke="#94A3B8" stroke-width="4" />
+                      <line x1="576" y1="118" x2="624" y2="118" stroke="#94A3B8" stroke-width="3" />
+                      <circle id="svg-pole-light" cx="600" cy="68" r="7" fill="#10B981" />
+                      <text x="600" y="256" text-anchor="middle" fill="#CBD5E1" font-size="9" font-weight="700">DISCOM GRID</text>
+                    </g>
+
+                    <!-- Wires -->
+                    <path id="wire-dc" d="M 216 110 L 164 110 L 164 140 M 164 164 L 164 176" fill="none" stroke="#F59E0B" stroke-width="3.5" class="flow-line" />
+                    <path id="wire-batt" d="M 208 196 L 228 196" fill="none" stroke="#A855F7" stroke-width="3.5" class="flow-line" />
+                    <path id="wire-ac" d="M 294 196 L 316 196" fill="none" stroke="#10B981" stroke-width="3.5" class="flow-line" />
+                    <path id="wire-grid" d="M 435 192 L 460 192 M 524 192 L 600 192 L 600 118" fill="none" stroke="#38BDF8" stroke-width="3.5" class="flow-line" />
+
+                    <!-- Highlight Ring -->
+                    <rect id="svg-highlight-ring" x="170" y="72" width="136" height="54" rx="10" fill="none" stroke="#FBBF24" stroke-width="3" stroke-dasharray="6 4" />
+
+                    <!-- Power Cut Alert -->
+                    <g id="svg-powercut-badge" class="hidden">
+                      <rect x="466" y="18" width="194" height="32" rx="10" fill="#E11D48" />
+                      <text x="563" y="38" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">⚡ GRID POWER CUT!</text>
+                    </g>
+                  </svg>
+
+                  <button type="button" id="sim-powercut-btn" class="powercut-btn">⚡ Simulate Power Cut: OFF</button>
+
+                  <!-- Initial Play Overlay -->
+                  <div id="vid-start-overlay" class="stage-overlay">
+                    <button type="button" id="vid-big-play-btn" class="big-play-btn" aria-label="Play Story Video">
+                      <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24" style="margin-left:3px;"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                    <p style="font-weight:700; font-size:13.5px;">Tap to Play Continuous Hindi / Hinglish Story</p>
+                  </div>
+
+                  <!-- 2.5s Up Next Overlay -->
+                  <div id="vid-upnext-overlay" class="stage-overlay hidden" style="background:rgba(2, 6, 23, 0.88);">
+                    <span style="font-size:11px; font-weight:800; color:#FBBF24; text-transform:uppercase;">Up Next in <span id="upnext-sec">2.5</span>s</span>
+                    <h3 id="upnext-title" style="font-size:19px; color:#FFFFFF;">Verma Parivar (Hybrid System)</h3>
+                    <div style="width:190px; height:6px; background:#334155; border-radius:99px; overflow:hidden;">
+                      <div id="upnext-bar" style="height:100%; background:#FBBF24; width:0%;"></div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                      <button type="button" id="upnext-now-btn" class="btn btn-amber btn-sm">Play Now →</button>
+                      <button type="button" id="upnext-cancel-btn" class="btn btn-outline btn-sm">Cancel</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Segmented Progress Bar -->
+                <div class="stack-sm">
+                  <div id="vid-segments" class="seg-grid"></div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#A7F3D0;">
+                    <strong id="vid-scene-counter">Scene 1 of 5</strong>
+                    <label style="display:inline-flex; align-items:center; gap:6px; color:#FCD34D; font-weight:700; cursor:pointer;">
+                      <input id="autoplay-all-chk" type="checkbox" checked />
+                      <span>Auto-Play All 4 Stories</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Cinema Subtitles -->
+                <div class="subtitle-box stack-sm">
+                  <div style="display:flex; justify-content:space-between; font-size:11px;">
+                    <strong id="vid-scene-heading" style="color:#FBBF24;">Scene 1</strong>
+                    <span style="color:#94A3B8;">Live Hindi + Hinglish Subtitles</span>
+                  </div>
+                  <p id="vid-sub-hi" class="hindi-font" style="font-size:16px; font-weight:700; color:#FFFFFF;"></p>
+                  <p id="vid-sub-hinglish" style="font-size:13px; color:#FDE68A;"></p>
+                </div>
+              </div>
+
+              <!-- Video Controls -->
+              <div style="padding:14px 18px; background:#FFFFFF; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button type="button" id="vid-play-btn" class="btn btn-amber btn-sm">▶ Play</button>
+                  <button type="button" id="vid-prev-btn" class="btn btn-outline btn-sm">← Prev</button>
+                  <button type="button" id="vid-next-btn" class="btn btn-outline btn-sm">Next →</button>
+                  <button type="button" id="vid-replay-btn" class="btn btn-outline btn-sm">↺ Replay</button>
+                  <button type="button" id="vid-test-btn" class="btn btn-sm" style="background:#ECFDF5; color:#065F46; border-color:#A7F3D0;">🔊 Test Sound</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <button type="button" data-vlang="hi" class="vlang-btn btn btn-sm btn-primary">Hindi</button>
+                  <button type="button" data-vlang="en" class="vlang-btn btn btn-sm btn-outline">Hinglish</button>
+                  <button type="button" data-rate="0.85" class="vid-rate-btn btn btn-sm btn-outline">0.85x</button>
+                  <button type="button" data-rate="1.0" class="vid-rate-btn btn btn-sm btn-primary">1.0x</button>
+                  <button type="button" data-rate="1.15" class="vid-rate-btn btn btn-sm btn-outline">1.15x</button>
+                  <button type="button" id="vid-mute-btn" class="btn btn-outline btn-sm">🔊 On</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: 5 SOLAR PANEL TYPES -->
+          <div id="ksub-panels" class="kbyi-pane hidden stack-md">
+            <div class="card-dark stack-sm">
+              <span class="pill pill-amber" style="align-self:flex-start;">★ Recommended Efficiency Pick for Haryana &amp; NCR Heat</span>
+              <h2 style="font-size:20px;">N-Type TOPCon (DCR) — 580W to 610W</h2>
+              <p style="font-size:13.5px; color:#D1FAE5;">
+                Delivers 22.5%–23.5% efficiency, handles 45°C+ North Indian summer heat with minimal power drop, needs ~15% less roof area (~260 sq ft for 3 kW), and qualifies for full PM Surya Ghar subsidy.
+              </p>
+            </div>
+            <div id="panel-types-grid" class="grid-2"></div>
+          </div>
+
+          <!-- SUB-TAB 4: ALL 10 COMPONENTS, INSTALL & ROOF PROVISIONS -->
+          <div id="ksub-parts" class="kbyi-pane hidden stack-lg">
+            <div class="stack-md">
+              <div>
+                <span style="font-size:11px; font-weight:800; color:#B45309; text-transform:uppercase;">Hardware Anatomy</span>
+                <h2 style="font-size:21px; color:#0F2922;">All 10 Essential Commissioning Components</h2>
+              </div>
+              <div id="ten-parts-grid" class="grid-2"></div>
+            </div>
+
+            <div class="card stack-md">
+              <div>
+                <span style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase;">Execution Roadmap</span>
+                <h2 style="font-size:20px; color:#0F2922;">6-Step Installation &amp; Commissioning Timeline</h2>
+              </div>
+              <div id="install-steps-grid" class="grid-3"></div>
+            </div>
+
+            <div class="card stack-md">
+              <h2 style="font-size:20px; color:#0F2922;">Roof Provisions Checklist</h2>
+              <div class="grid-2" style="font-size:13.5px;">
+                <div class="card-soft stack-sm">
+                  <strong style="color:#0F2922;">Before Installation</strong>
+                  <p>✓ <strong>Shadow Clearance:</strong> Keep ~95 sq ft per kW clear of water tanks, mumty, or tall trees.</p>
+                  <p>✓ <strong>Sanctioned Load:</strong> Ensure DISCOM sanctioned load is equal to or higher than solar kW (or apply for load enhancement).</p>
+                  <p>✓ <strong>Earthing Space:</strong> Identify 3 ground/planter spots for separate AC, DC &amp; Lightning earthing pits.</p>
+                </div>
+                <div class="card-soft stack-sm" style="background:#ECFDF5; border-color:#A7F3D0;">
+                  <strong style="color:#065F46;">25-Year Maintenance Provisions</strong>
+                  <p>✓ <strong>Terrace Water Tap:</strong> Keep a tap point near the array for fortnightly early-morning soft-brush washing.</p>
+                  <p>✓ <strong>Drainage Slope:</strong> Ensure wash water drains cleanly without pooling near structure baseplates.</p>
+                  <p>✓ <strong>Shaded Inverter Wall:</strong> Mount inverter in a ventilated, dry corridor away from direct afternoon sun.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 5: 2026-27 SUBSIDIES & 7% LOAN -->
+          <div id="ksub-subsidy" class="kbyi-pane hidden stack-md">
+            <div class="card stack-md">
+              <span class="pill pill-emerald" style="align-self:flex-start;">PM Surya Ghar • Valid Till 31 March 2027</span>
+              <h2 style="font-size:21px; color:#0F2922;">2026–27 Central &amp; State Subsidies + 7% Solar Loan</h2>
+              <p style="font-size:13.5px; color:#475569;">
+                Credited directly to your bank account (DBT) within ~30 days of DISCOM net-meter commissioning. Covers <strong>both On-Grid and Grid-Interactive DCR Hybrid</strong> systems (battery cost is separate and not subsidized).
+              </p>
+
+              <div class="grid-3">
+                <div class="card-soft" style="text-align:center;">
+                  <div style="font-size:12px; font-weight:700; color:#64748B;">1 kW DCR System</div>
+                  <div style="font-size:28px; font-weight:800; color:#059669; margin:4px 0;">₹30,000</div>
+                  <div style="font-size:11px; color:#64748B;">Central Subsidy</div>
+                </div>
+                <div class="card-soft" style="text-align:center;">
+                  <div style="font-size:12px; font-weight:700; color:#64748B;">2 kW DCR System</div>
+                  <div style="font-size:28px; font-weight:800; color:#059669; margin:4px 0;">₹60,000</div>
+                  <div style="font-size:11px; color:#64748B;">Central Subsidy</div>
+                </div>
+                <div class="card-soft" style="text-align:center; background:#ECFDF5; border-color:#A7F3D0;">
+                  <div style="font-size:12px; font-weight:700; color:#065F46;">3 kW &amp; Above</div>
+                  <div style="font-size:28px; font-weight:800; color:#047857; margin:4px 0;">₹78,000</div>
+                  <div style="font-size:11px; color:#065F46;">Central Cap</div>
+                </div>
+              </div>
+
+              <div class="grid-3" style="font-size:13px;">
+                <div class="card-soft stack-sm">
+                  <strong style="color:#B45309;">Haryana (DHBVN / UHBVN)</strong>
+                  <div style="font-size:18px; font-weight:800;">Up to ₹78,000</div>
+                  <p style="color:#475569;">Central PM Surya Ghar DBT (plus additional state assistance for eligible Antyodaya households).</p>
+                </div>
+                <div class="card-soft stack-sm" style="background:#ECFDF5; border-color:#A7F3D0;">
+                  <strong style="color:#065F46;">Delhi NCT (BSES / TPDDL)</strong>
+                  <div style="font-size:18px; font-weight:800; color:#047857;">Up to ₹1,56,000</div>
+                  <p style="color:#064E3B;">Central ₹78k + Delhi State top-up up to ₹26,000/kW capped at ₹78k (via solar.delhi.gov.in).</p>
+                </div>
+                <div class="card-soft stack-sm">
+                  <strong style="color:#1E40AF;">UP NCR (PVVNL / NPCL)</strong>
+                  <div style="font-size:18px; font-weight:800;">Up to ₹1,08,000</div>
+                  <p style="color:#475569;">Central ₹78k + UPNEDA State top-up (₹15,000/kW capped at ₹30,000).</p>
+                </div>
+              </div>
+
+              <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:14px; padding:16px; font-size:13px; color:#78350F;" class="stack-sm">
+                <strong>2026 Mandatory Subsidy Compliance Rules:</strong>
+                <p>1. <strong>Exact Name Match:</strong> Homeowner name must match exactly across Electricity Bill, Aadhaar, PAN, and Bank Passbook to avoid DBT rejection.</p>
+                <p>2. <strong>PMSGMBY Logo &amp; DCR Certificate:</strong> Panels and inverter must carry the PMSGMBY sticker/logo along with valid Indian-made DCR + ALMM certificates.</p>
+              </div>
+
+              <div class="card-dark stack-sm">
+                <span class="pill pill-amber" style="align-self:flex-start;">Collateral-Free ~7% p.a. Residential Solar Loan</span>
+                <h3 style="font-size:17px;">10% Margin • Up to 10-Year Tenure via JanSamarth &amp; PSU Banks</h3>
+                <p style="font-size:13px; color:#D1FAE5;">Available via SBI, PNB, Canara Bank &amp; national portal—your monthly bill savings often exceed the EMI right from Month 1.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- REPEATED BOTTOM NAVIGATION + PROMINENT CTA ON EVERY SUB-TAB -->
+          <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+            <div class="stack-sm">
+              <span style="font-size:11px; font-weight:800; color:#64748B; text-transform:uppercase;">Jump to Any Topic in Know Before You Invest</span>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" data-ksub="systems" class="kbyi-bot-btn btn btn-sm btn-primary">⚖️ Compare Systems</button>
+                <button type="button" data-ksub="videos" class="kbyi-bot-btn btn btn-sm btn-outline">🎬 Video Stories</button>
+                <button type="button" data-ksub="panels" class="kbyi-bot-btn btn btn-sm btn-outline">☀️ 5 Panel Types</button>
+                <button type="button" data-ksub="parts" class="kbyi-bot-btn btn btn-sm btn-outline">🛠️ 10 Parts &amp; Install</button>
+                <button type="button" data-ksub="subsidy" class="kbyi-bot-btn btn btn-sm btn-outline">🏦 Subsidies &amp; Loan</button>
+              </div>
+            </div>
+            <button type="button" class="goto-calc-btn btn btn-amber" style="padding:13px 20px;">
+              Calculate Your Solar Savings →
+            </button>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 2: COST & VENDORS (CALCULATOR SCREEN)                   -->
+        <!-- =============================================================== -->
+        <section id="sec-calculator" class="app-sec hidden stack-lg">
+          <div class="stack-sm">
+            <span class="pill pill-emerald" style="align-self:flex-start;">Defaults to 3 kW (3,000 W) • Instant ROI</span>
+            <h1 style="font-size:clamp(22px, 3.5vw, 30px); color:#0F2922;">Cost &amp; Savings Calculator, 5 Brands &amp; Nearby Vendors</h1>
+            <p style="font-size:14px; color:#475569;">Size your rooftop plant by wattage, monthly bill, or appliances—then compare 5 turnkey brands and Vendors Dealing with Brands Nearby.</p>
+          </div>
+
+          <!-- 3 Input Modes -->
+          <div class="grid-3">
+            <button type="button" data-cmode="size" class="cmode-btn card" style="text-align:left; padding:15px; border:2px solid #0F2922; background:#0F2922; color:#FFFFFF;">
+              <div style="font-weight:800; font-size:14px;">1. Direct Capacity / Wattage</div>
+              <div style="font-size:12px; opacity:0.8; margin-top:2px;">Default 3 kW (3,000 W)</div>
+            </button>
+            <button type="button" data-cmode="bill" class="cmode-btn card" style="text-align:left; padding:15px; border:2px solid #E2E8F0;">
+              <div style="font-weight:800; font-size:14px;">2. By Monthly Electricity Bill</div>
+              <div style="font-size:12px; opacity:0.75; margin-top:2px;">Default ₹3,500/mo → 3 kW</div>
+            </button>
+            <button type="button" data-cmode="appliances" class="cmode-btn card" style="text-align:left; padding:15px; border:2px solid #E2E8F0;">
+              <div style="font-weight:800; font-size:14px;">3. By Home Appliances</div>
+              <div style="font-size:12px; opacity:0.75; margin-top:2px;">Auto-calculates watts &amp; kW</div>
+            </button>
+          </div>
+
+          <div class="grid-calc">
+            <!-- Left Controls -->
+            <div class="card stack-md">
+              <div class="stack-sm">
+                <strong style="font-size:11px; text-transform:uppercase; color:#64748B;">System Type</strong>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <button type="button" data-stype="on_grid" class="stype-btn btn btn-sm btn-primary">On-Grid (Subsidized)</button>
+                  <button type="button" data-stype="hybrid" class="stype-btn btn btn-sm btn-outline">Hybrid (+ Battery)</button>
+                </div>
+                <p id="stype-note" style="font-size:11.5px; color:#64748B;"></p>
+              </div>
+
+              <!-- Mode 1: Direct Wattage -->
+              <div id="cmode-size" class="stack-md">
+                <div class="stack-sm">
+                  <strong style="font-size:11px; text-transform:uppercase; color:#64748B;">Quick Capacity Pills (1–10 kW)</strong>
+                  <div id="kw-pills" style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;"></div>
+                </div>
+                <div class="stack-sm">
+                  <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+                    <label for="watt-slider">Fine-Tune (500 W steps)</label>
+                    <span id="watt-slider-val" style="color:#D97706;">3,000 W (3 kW)</span>
+                  </div>
+                  <input id="watt-slider" type="range" min="1000" max="10000" step="500" value="3000" />
+                </div>
+                <div class="card-soft" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                  <label for="watt-exact" style="font-size:12px; font-weight:700;">Direct Wattage (W):</label>
+                  <input id="watt-exact" type="number" min="1000" max="10000" step="500" value="3000" class="input-field" style="width:110px; font-family:monospace; font-weight:700; text-align:right; padding:6px 10px;" />
+                </div>
+              </div>
+
+              <!-- Mode 2: Bill -->
+              <div id="cmode-bill" class="hidden stack-sm">
+                <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                  <label for="bill-slider" style="font-size:13px; font-weight:700;">Monthly Electricity Bill</label>
+                  <span id="bill-val" style="font-size:22px; font-weight:800; color:#D97706;">₹3,500</span>
+                </div>
+                <input id="bill-slider" type="range" min="1500" max="25000" step="500" value="3500" />
+                <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748B;">
+                  <span>₹1,500</span><span id="bill-units">~467 units/mo</span><span>₹25,000</span>
+                </div>
+              </div>
+
+              <!-- Mode 3: Appliances -->
+              <div id="cmode-appliances" class="hidden stack-sm">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="font-size:11px; text-transform:uppercase; color:#64748B;">Count Your Appliances</strong>
+                  <button type="button" id="reset-app-btn" style="background:none; border:none; color:#B45309; font-size:12px; font-weight:700;">Reset</button>
+                </div>
+                <div id="appliances-list" class="stack-sm" style="max-height:260px; overflow-y:auto;"></div>
+                <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; padding:10px; display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-size:11.5px;">
+                  <div><span style="color:#065F46; display:block;">Peak Watts</span><strong id="app-peak">2,175 W</strong></div>
+                  <div><span style="color:#065F46; display:block;">Daily kWh</span><strong id="app-daily">11.5 kWh</strong></div>
+                  <div><span style="color:#065F46; display:block;">Recommended</span><strong id="app-kw">3 kW</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Financial Dashboard -->
+            <div class="stack-md">
+              <div class="card stack-md">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                  <h2 id="calc-summary-title" style="font-size:19px; color:#0F2922;">3 kW (3,000 W) On-Grid Investment</h2>
+                  <span id="calc-loc-tag" class="pill pill-emerald">Gurugram • DHBVN</span>
+                </div>
+
+                <div class="grid-2">
+                  <div class="card-soft">
+                    <div style="font-size:11.5px; color:#64748B; font-weight:600;">Cost Before Subsidy</div>
+                    <div id="kpi-gross" style="font-size:24px; font-weight:800; margin-top:4px;">₹1,95,000</div>
+                    <div id="kpi-roof" style="font-size:11.5px; color:#64748B; margin-top:2px;">~285 sq ft • ~360 units/mo</div>
+                  </div>
+                  <div class="card-soft" style="background:#ECFDF5; border-color:#A7F3D0;">
+                    <div style="font-size:11.5px; color:#065F46; font-weight:700;">PM Surya Ghar + State Subsidy</div>
+                    <div id="kpi-sub" style="font-size:24px; font-weight:800; color:#047857; margin-top:4px;">₹78,000</div>
+                    <div id="kpi-sub-note" style="font-size:11.5px; color:#065F46; margin-top:2px;">Central DBT</div>
+                  </div>
+                  <div class="card-soft" style="background:#FFFBEB; border-color:#FDE68A;">
+                    <div style="font-size:11.5px; color:#92400E; font-weight:700;">Net Payable Cost</div>
+                    <div id="kpi-net" style="font-size:24px; font-weight:800; margin-top:4px;">₹1,17,000</div>
+                    <div id="kpi-save-mo" style="font-size:11.5px; color:#92400E; margin-top:2px;">Saves ~₹2,700/mo</div>
+                  </div>
+                  <div class="card-soft">
+                    <div style="font-size:11.5px; color:#64748B; font-weight:600;">Payback &amp; 25-Yr Savings</div>
+                    <div id="kpi-payback" style="font-size:24px; font-weight:800; color:#0F2922; margin-top:4px;">3.6 yrs</div>
+                    <div id="kpi-25yr" style="font-size:11.5px; font-weight:700; color:#059669; margin-top:2px;">25-Yr Savings: ₹6,44,400</div>
+                  </div>
+                </div>
+
+                <button type="button" id="calc-download-btn" class="btn btn-primary" style="width:100%;">
+                  Download Summary Report (.txt)
+                </button>
+              </div>
+
+              <!-- 7% Solar Loan EMI -->
+              <div class="card-dark stack-sm">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                  <div>
+                    <span class="pill pill-amber">7% Solar Loan EMI Estimator</span>
+                    <div style="font-size:15px; font-weight:800; margin-top:4px;">Tenure: <span id="emi-yr-lbl" style="color:#FCD34D;">5 Years</span></div>
+                  </div>
+                  <input id="emi-slider" type="range" min="3" max="10" step="1" value="5" style="max-width:160px;" />
+                </div>
+                <div class="grid-3" style="text-align:center;">
+                  <div style="background:#163B31; border-radius:12px; padding:10px;">
+                    <div style="font-size:11px; color:#A7F3D0;">10% Down Payment</div>
+                    <div id="emi-down" style="font-size:17px; font-weight:800; margin-top:2px;">₹11,700</div>
+                  </div>
+                  <div style="background:#163B31; border-radius:12px; padding:10px;">
+                    <div style="font-size:11px; color:#A7F3D0;">Est. Monthly EMI (7%)</div>
+                    <div id="emi-monthly" style="font-size:17px; font-weight:800; color:#FBBF24; margin-top:2px;">₹2,085 / mo</div>
+                  </div>
+                  <div style="background:#065F46; border-radius:12px; padding:10px;">
+                    <div style="font-size:11px; color:#D1FAE5;">Monthly Bill Saved</div>
+                    <div id="emi-saved" style="font-size:17px; font-weight:800; color:#6EE7B7; margin-top:2px;">₹2,700 / mo</div>
+                  </div>
+                </div>
+                <p id="emi-verdict" style="font-size:12px; color:#A7F3D0;"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-BRAND TURNKEY COMPARISON -->
+          <div class="stack-md">
+            <div>
+              <span style="font-size:11px; font-weight:800; color:#B45309; text-transform:uppercase;">5-Brand Turnkey Comparison</span>
+              <h2 id="brands-heading" style="font-size:21px; color:#0F2922; margin-top:2px;">5 Top Solar Brands for Your 3 kW System</h2>
+            </div>
+            <div id="brand-pick-banner" class="card-dark stack-sm"></div>
+            <div id="brands-grid" class="grid-2"></div>
+          </div>
+
+          <!-- VENDORS DEALING WITH BRANDS NEARBY -->
+          <div class="stack-md" style="padding-top:16px; border-top:1px solid var(--border);">
+            <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
+              <div>
+                <span class="pill pill-emerald">Auto-Matched to Your District &amp; Pin Code</span>
+                <h2 id="vendors-heading" style="font-size:21px; color:#0F2922; margin-top:6px;">Vendors Dealing with Brands Nearby — Gurugram</h2>
+                <p style="font-size:13px; color:#475569; margin-top:2px;">Always verify active empanelment on pmsuryaghar.gov.in before paying any advance.</p>
+              </div>
+              <a href="https://pmsuryaghar.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">
+                Verify on pmsuryaghar.gov.in ↗
+              </a>
+            </div>
+            <div id="vendors-grid" class="grid-2"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 3: AC ON BATTERY BACKUP SIMULATOR                       -->
+        <!-- =============================================================== -->
+        <section id="sec-battery" class="app-sec hidden stack-md">
+          <div class="stack-sm" style="max-width:680px;">
+            <span class="pill pill-blue" style="align-self:flex-start;">Hybrid Reality Check</span>
+            <h1 style="font-size:clamp(22px, 3.5vw, 30px); color:#0F2922;">AC on Battery Backup Simulator</h1>
+            <p style="font-size:14px; color:#475569;">Test backup hours, battery stress, and lifespan impact when running 1.5 Ton Inverter ACs during summer outages.</p>
+          </div>
+
+          <div class="card grid-calc">
+            <div class="stack-md">
+              <div class="stack-sm">
+                <strong style="font-size:12px; color:#475569;">1. Number of 1.5 Ton Inverter ACs</strong>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                  <button type="button" data-ac="0" class="sim-ac-btn btn btn-sm btn-outline">0 ACs</button>
+                  <button type="button" data-ac="1" class="sim-ac-btn btn btn-sm btn-primary">1 AC</button>
+                  <button type="button" data-ac="2" class="sim-ac-btn btn btn-sm btn-outline">2 ACs</button>
+                </div>
+              </div>
+              <div class="stack-sm">
+                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+                  <label for="sim-ess">2. Fans, Lights &amp; Wi-Fi Load</label>
+                  <span id="sim-ess-val" style="color:#D97706;">350 W</span>
+                </div>
+                <input id="sim-ess" type="range" min="150" max="1000" step="50" value="350" />
+              </div>
+              <div class="stack-sm">
+                <label for="sim-chem" style="font-size:12px; font-weight:700; color:#475569;">3. Battery Chemistry &amp; Size</label>
+                <select id="sim-chem" class="input-field">
+                  <option value="lfp5">LiFePO4 Lithium — 5 kWh (Wall Pack)</option>
+                  <option value="lfp10">LiFePO4 Lithium — 10 kWh (Dual Pack)</option>
+                  <option value="tubular">Tubular Lead-Acid — 150Ah × 4 (7.2 kWh gross)</option>
+                </select>
+              </div>
+              <div class="stack-sm">
+                <strong style="font-size:12px; color:#475569;">4. Hybrid Inverter Rating</strong>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                  <button type="button" data-inv="3" class="sim-inv-btn btn btn-sm btn-outline">3 kVA</button>
+                  <button type="button" data-inv="5" class="sim-inv-btn btn btn-sm btn-primary">5 kVA</button>
+                  <button type="button" data-inv="8" class="sim-inv-btn btn btn-sm btn-outline">8 kVA</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-md">
+              <div class="grid-3">
+                <div class="card-soft">
+                  <div style="font-size:11.5px; color:#64748B;">Est. Backup Runtime</div>
+                  <div id="sim-hours" style="font-size:26px; font-weight:800; color:#0F2922; margin-top:4px;">2.2 hrs</div>
+                  <div id="sim-watts" style="font-size:11.5px; color:#64748B;">Load: 1,850 W</div>
+                </div>
+                <div id="sim-stress-box" class="card-soft">
+                  <div style="font-size:11.5px;">Battery Stress</div>
+                  <div id="sim-stress" style="font-size:20px; font-weight:800; margin-top:4px;">Moderate</div>
+                  <div id="sim-usable" style="font-size:11.5px;">Usable: 4.0 kWh</div>
+                </div>
+                <div class="card-soft">
+                  <div style="font-size:11.5px; color:#64748B;">Lifespan Impact</div>
+                  <div id="sim-life" style="font-size:20px; font-weight:800; color:#0F2922; margin-top:4px;">8–10 yrs</div>
+                  <div id="sim-inv-warn" style="font-size:11.5px; font-weight:700; color:#059669;">5 kVA Safe</div>
+                </div>
+              </div>
+              <div id="sim-tips-box" class="card-soft stack-sm" style="font-size:13px;">
+                <strong>Extended-Usage Tips:</strong>
+                <p id="sim-tips-text"></p>
+                <p>• Set Inverter AC to <strong>26°C Eco Mode</strong> during power cuts to trim power draw by ~35%.</p>
+                <p>• Avoid running geysers/microwaves while AC is on battery to prevent inverter overload trips.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 4: 100-POINT DEALER QUOTE AUDITOR                       -->
+        <!-- =============================================================== -->
+        <section id="sec-audit" class="app-sec hidden stack-md">
+          <div class="stack-sm" style="max-width:680px;">
+            <span class="pill pill-rose" style="align-self:flex-start;">10-Checkpoint Red-Flag Audit</span>
+            <h1 style="font-size:clamp(22px, 3.5vw, 30px); color:#0F2922;">100-Point Dealer Quote Auditor</h1>
+            <p id="audit-subtitle" style="font-size:14px; color:#475569;">Tick what is explicitly written in your installer's quotation (10 points each) before paying any advance.</p>
+          </div>
+
+          <div class="grid-calc">
+            <div class="card stack-md">
+              <div class="grid-2">
+                <div class="stack-sm">
+                  <label for="aud-vendor" style="font-size:12px; font-weight:700;">Vendor Name</label>
+                  <input id="aud-vendor" type="text" placeholder="e.g., Local Installer" class="input-field" />
+                </div>
+                <div class="stack-sm">
+                  <label for="aud-price" style="font-size:12px; font-weight:700;">Quoted Price (₹)</label>
+                  <input id="aud-price" type="number" step="5000" value="198000" class="input-field" />
+                </div>
+              </div>
+              <div id="audit-checklist" class="stack-sm"></div>
+            </div>
+
+            <div class="card stack-md">
+              <div style="display:flex; align-items:center; gap:18px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+                <div style="position:relative; width:96px; height:96px; flex-shrink:0;">
+                  <svg width="96" height="96" viewBox="0 0 100 100" style="transform:rotate(-90deg);">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="#E2E8F0" stroke-width="10" />
+                    <circle id="aud-arc" cx="50" cy="50" r="42" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="79" />
+                  </svg>
+                  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                    <strong id="aud-score" style="font-size:24px;">70</strong>
+                    <span style="font-size:10px; color:#64748B;">/ 100</span>
+                  </div>
+                </div>
+                <div class="stack-sm">
+                  <span id="aud-verdict" class="pill pill-amber" style="align-self:flex-start;">Negotiate Missing Items</span>
+                  <h2 style="font-size:18px; color:#0F2922;">Quote Trust Score</h2>
+                  <p id="aud-loc-note" style="font-size:12px; color:#64748B;">Benchmarked for Gurugram (DHBVN)</p>
+                </div>
+              </div>
+
+              <div id="aud-findings" class="stack-sm"></div>
+
+              <button type="button" id="download-report-btn" class="btn btn-primary" style="width:100%;">
+                Download Personalized Solar Report (.txt)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 5: SOLAR CLEANING & MAINTENANCE (COMING SOON)           -->
+        <!-- =============================================================== -->
+        <section id="sec-cleaning" class="app-sec hidden stack-md">
+          <div class="card-dark stack-sm">
+            <span class="pill pill-amber" style="align-self:flex-start;">Coming Soon — Building Verified Technician Network</span>
+            <h1 style="font-size:clamp(22px, 3.5vw, 30px);">Solar Cleaning &amp; Preventive Maintenance</h1>
+            <p style="font-size:13.5px; color:#D1FAE5; max-width:720px;">
+              In Haryana &amp; Delhi NCR dust belts, uncleaned panels lose <strong>15% to 25% power generation</strong>. Dry cloths or detergents scratch glass coatings—reserve early access to our soft-brush wash &amp; health check network.
+            </p>
+          </div>
+
+          <div class="card grid-2" style="align-items:center;">
+            <div class="stack-sm">
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+                <label for="clean-kw">Select System Size (1–10 kW)</label>
+                <span id="clean-kw-val" style="color:#D97706;">3 kW</span>
+              </div>
+              <input id="clean-kw" type="range" min="1" max="10" step="1" value="3" />
+              <p style="font-size:12px; color:#64748B;">Slide to view tentative wash, Annual AMC &amp; health check rates.</p>
+            </div>
+            <div style="background:#FFF1F2; border:1px solid #FECDD3; border-radius:14px; padding:14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:#9F1239;">Est. Annual Loss From Dust (~18%)</div>
+                <div id="dust-loss-units" style="font-size:11.5px; color:#BE123C;">~778 units wasted / year</div>
+              </div>
+              <strong id="dust-loss-inr" style="font-size:20px; color:#BE123C;">₹5,832 / yr</strong>
+            </div>
+          </div>
+
+          <div id="clean-plans-grid" class="grid-3"></div>
+
+          <div class="card grid-calc">
+            <div class="stack-sm">
+              <span class="pill pill-purple" style="align-self:flex-start;">Priority Waitlist</span>
+              <h2 style="font-size:20px; color:#0F2922;">Reserve Your Early-Access Slot</h2>
+              <p style="font-size:13px; color:#475569;">Get notified first with launch discounts when verified technicians start in your pin code.</p>
+            </div>
+            <div>
+              <form id="care-form" class="grid-2">
+                <input id="care-name" type="text" required placeholder="Your Name" class="input-field" />
+                <input id="care-phone" type="tel" required placeholder="Phone / WhatsApp Number" class="input-field" />
+                <input id="care-loc" type="text" readonly class="input-field" style="background:#FAF9F5; font-weight:600;" />
+                <select id="care-plan" class="input-field">
+                  <option value="One-Time Wash">One-Time Soft-Brush Wash</option>
+                  <option value="Annual Cleaning AMC">Annual Cleaning AMC</option>
+                  <option value="Preventive Health Check">Preventive Health Check</option>
+                </select>
+                <button type="submit" class="btn btn-primary" style="grid-column:1 / -1;">Join Priority Waitlist</button>
+              </form>
+              <div id="care-done" class="hidden" style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:14px; padding:16px;" class="stack-sm">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong style="color:#065F46;">✓ Priority Waitlist Confirmed!</strong>
+                  <span id="care-id" class="pill pill-emerald" style="font-family:monospace;">SC-AMC-4821</span>
+                </div>
+                <p id="care-done-msg" style="font-size:13px; color:#064E3B;"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 6: SUPPORT & HELPLINES                                  -->
+        <!-- =============================================================== -->
+        <section id="sec-support" class="app-sec hidden stack-lg">
+          <div class="card grid-calc">
+            <div class="stack-sm">
+              <span class="pill pill-emerald" style="align-self:flex-start;">Solar Chaupal Helpdesk</span>
+              <h1 style="font-size:24px; color:#0F2922;">Customer Support &amp; Callback</h1>
+              <p style="font-size:13.5px; color:#475569;">Need unbiased help reviewing a quote, sizing your rooftop plant, or checking subsidy rules? Generate a callback ticket below.</p>
+              <div class="card-soft stack-sm" style="font-size:13px;">
+                <div><strong>Hours:</strong> <span id="sup-cfg-hours"></span></div>
+                <div><strong>WhatsApp:</strong> <span id="sup-cfg-wa" style="font-family:monospace; font-weight:700; color:#065F46;"></span></div>
+                <div><strong>Email:</strong> <a id="sup-cfg-email" href="#" style="color:#B45309; font-weight:700; text-decoration:underline;"></a></div>
+              </div>
+            </div>
+
+            <div>
+              <form id="sup-form" class="grid-2">
+                <input id="sup-name" type="text" required placeholder="Your Name" class="input-field" />
+                <input id="sup-phone" type="tel" required placeholder="Mobile / WhatsApp Number" class="input-field" />
+                <select id="sup-topic" class="input-field" style="grid-column:1 / -1;">
+                  <option value="Dealer Quote Review">Help Reviewing a Dealer Quote</option>
+                  <option value="Subsidy & Loan Query">PM Surya Ghar Subsidy / 7% Loan Query</option>
+                  <option value="System Sizing">Help Choosing kW Size or Hybrid</option>
+                  <option value="General Callback">General Callback Request</option>
+                </select>
+                <textarea id="sup-msg" rows="3" required placeholder="Write your question briefly..." class="input-field" style="grid-column:1 / -1;"></textarea>
+                <button type="submit" class="btn btn-primary" style="grid-column:1 / -1;">Generate Support Ticket</button>
+              </form>
+              <div id="sup-done" class="hidden" style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:14px; padding:16px;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                  <strong style="color:#065F46;">✓ Support Ticket Created!</strong>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span id="sup-ticket-id" class="pill pill-emerald" style="font-family:monospace;">SC-SUP-1042</span>
+                    <button type="button" id="copy-sup-btn" class="btn btn-outline btn-sm">Copy</button>
+                  </div>
+                </div>
+                <p id="sup-done-msg" style="font-size:13px; color:#064E3B;"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <h2 style="font-size:20px; color:#0F2922;">Official PM Surya Ghar &amp; DISCOM Helplines</h2>
+            <div id="helplines-grid" class="grid-3"></div>
+          </div>
+
+          <div class="card stack-sm">
+            <h2 style="font-size:20px; color:#0F2922;">Homeowner FAQs</h2>
+            <div id="faq-list" class="stack-sm"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- PERSISTENT FOOTER SUPPORT BAR -->
+    <footer class="site-footer">
+      <div class="container stack-sm">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div><strong style="color:#0F2922;">Solar Chaupal</strong> • Invest Smart. Save for 25 Years. • Support: <span id="foot-wa" style="font-weight:700; color:#065F46;"></span></div>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; font-weight:700;">
+            <button type="button" data-footnav="know" style="background:none; border:none; color:#334155;">Know Before You Invest</button>
+            <button type="button" data-footnav="calculator" style="background:none; border:none; color:#334155;">Cost &amp; Vendors</button>
+            <button type="button" data-footnav="support" style="background:none; border:none; color:#334155;">Support &amp; Helplines</button>
+            <a href="https://pmsuryaghar.gov.in/" target="_blank" rel="noopener noreferrer" style="color:#059669;">pmsuryaghar.gov.in ↗</a>
+          </div>
+        </div>
+        <p style="font-size:11px; color:#94A3B8;">
+          Disclaimer: Prices and savings are indicative Haryana &amp; NCR market benchmarks for planning. Always verify active vendor empanelment and latest circulars on pmsuryaghar.gov.in before paying any advance.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Message Box -->
+  <div id="toast" class="toast hidden">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-close" style="background:none; border:none; color:#6EE7B7; font-weight:800;">✕</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SELF-CONTAINED VANILLA JAVASCRIPT                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+      window._scUtterances = [];
+
+      // =====================================================================
+      // EDITABLE CONFIGURATION
+      // =====================================================================
+      const CONFIG = {
+        BETA_PASSCODE: 'NCR2026',
+        SUPPORT_WHATSAPP: '+91 98110 00000',
+        SUPPORT_EMAIL: 'support@solarchaupal.in',
+        SUPPORT_HOURS: 'Mon–Sat, 9:30 AM – 7:00 PM IST (Hindi & English)',
+      };
+
+      // =====================================================================
+      // 1. ALL 22 HARYANA DISTRICTS + DELHI NCT + UP NCR
+      // =====================================================================
+      const LOCATIONS = [
+        // Haryana — DHBVN (12 Districts)
+        { id: 'gurugram', name: 'Gurugram', state: 'Haryana', discom: 'DHBVN', hub: 'gurugram', group: 'Haryana — DHBVN (12 Districts)', repPin: '122001', prefixes: ['122'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'faridabad', name: 'Faridabad', state: 'Haryana', discom: 'DHBVN', hub: 'faridabad', group: 'Haryana — DHBVN (12 Districts)', repPin: '121001', prefixes: ['121'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'rewari', name: 'Rewari', state: 'Haryana', discom: 'DHBVN', hub: 'gurugram', group: 'Haryana — DHBVN (12 Districts)', repPin: '123401', prefixes: ['1234', '1231', '1235'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'mahendragarh', name: 'Mahendragarh', state: 'Haryana', discom: 'DHBVN', hub: 'gurugram', group: 'Haryana — DHBVN (12 Districts)', repPin: '123001', prefixes: ['123'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'nuh', name: 'Nuh', state: 'Haryana', discom: 'DHBVN', hub: 'gurugram', group: 'Haryana — DHBVN (12 Districts)', repPin: '122107', prefixes: ['1221'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'palwal', name: 'Palwal', state: 'Haryana', discom: 'DHBVN', hub: 'faridabad', group: 'Haryana — DHBVN (12 Districts)', repPin: '121102', prefixes: ['1211'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'hisar', name: 'Hisar', state: 'Haryana', discom: 'DHBVN', hub: 'hisar', group: 'Haryana — DHBVN (12 Districts)', repPin: '125001', prefixes: ['125'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'sirsa', name: 'Sirsa', state: 'Haryana', discom: 'DHBVN', hub: 'hisar', group: 'Haryana — DHBVN (12 Districts)', repPin: '125055', prefixes: ['125055', '12507', '12510'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'fatehabad', name: 'Fatehabad', state: 'Haryana', discom: 'DHBVN', hub: 'hisar', group: 'Haryana — DHBVN (12 Districts)', repPin: '125050', prefixes: ['125050', '125051', '12511', '12512'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'bhiwani', name: 'Bhiwani', state: 'Haryana', discom: 'DHBVN', hub: 'hisar', group: 'Haryana — DHBVN (12 Districts)', repPin: '127021', prefixes: ['127'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'charkhi_dadri', name: 'Charkhi Dadri', state: 'Haryana', discom: 'DHBVN', hub: 'hisar', group: 'Haryana — DHBVN (12 Districts)', repPin: '127306', prefixes: ['1273'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'jind', name: 'Jind', state: 'Haryana', discom: 'DHBVN', hub: 'hisar', group: 'Haryana — DHBVN (12 Districts)', repPin: '126102', prefixes: ['126'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        // Haryana — UHBVN (10 Districts)
+        { id: 'panchkula', name: 'Panchkula', state: 'Haryana', discom: 'UHBVN', hub: 'karnal_north', group: 'Haryana — UHBVN (10 Districts)', repPin: '134109', prefixes: ['134'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'ambala', name: 'Ambala', state: 'Haryana', discom: 'UHBVN', hub: 'karnal_north', group: 'Haryana — UHBVN (10 Districts)', repPin: '134003', prefixes: ['133', '1340'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'yamunanagar', name: 'Yamunanagar', state: 'Haryana', discom: 'UHBVN', hub: 'karnal_north', group: 'Haryana — UHBVN (10 Districts)', repPin: '135001', prefixes: ['135'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'kurukshetra', name: 'Kurukshetra', state: 'Haryana', discom: 'UHBVN', hub: 'karnal_north', group: 'Haryana — UHBVN (10 Districts)', repPin: '136118', prefixes: ['136'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'kaithal', name: 'Kaithal', state: 'Haryana', discom: 'UHBVN', hub: 'karnal_north', group: 'Haryana — UHBVN (10 Districts)', repPin: '136027', prefixes: ['1360'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'karnal', name: 'Karnal', state: 'Haryana', discom: 'UHBVN', hub: 'karnal_north', group: 'Haryana — UHBVN (10 Districts)', repPin: '132001', prefixes: ['132'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'panipat', name: 'Panipat', state: 'Haryana', discom: 'UHBVN', hub: 'rohtak', group: 'Haryana — UHBVN (10 Districts)', repPin: '132103', prefixes: ['1321'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'sonipat', name: 'Sonipat', state: 'Haryana', discom: 'UHBVN', hub: 'rohtak', group: 'Haryana — UHBVN (10 Districts)', repPin: '131001', prefixes: ['131'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'rohtak', name: 'Rohtak', state: 'Haryana', discom: 'UHBVN', hub: 'rohtak', group: 'Haryana — UHBVN (10 Districts)', repPin: '124001', prefixes: ['124'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        { id: 'jhajjar', name: 'Jhajjar', state: 'Haryana', discom: 'UHBVN', hub: 'rohtak', group: 'Haryana — UHBVN (10 Districts)', repPin: '124103', prefixes: ['1241', '1245'], tariff: 7.5, statePerKw: 0, stateCap: 0, stateMaxKw: 0 },
+        // Delhi NCT & UP NCR
+        { id: 'delhi', name: 'Delhi NCT', state: 'Delhi', discom: 'BSES / TPDDL', hub: 'delhi', group: 'Delhi NCT', repPin: '110017', prefixes: ['110'], tariff: 8.0, statePerKw: 26000, stateCap: 78000, stateMaxKw: 3 },
+        { id: 'noida', name: 'Noida / Gautam Buddha Nagar', state: 'UP NCR', discom: 'PVVNL / NPCL', hub: 'up_ncr', group: 'UP NCR', repPin: '201301', prefixes: ['2013'], tariff: 7.5, statePerKw: 15000, stateCap: 30000, stateMaxKw: 2 },
+        { id: 'ghaziabad', name: 'Ghaziabad', state: 'UP NCR', discom: 'PVVNL', hub: 'up_ncr', group: 'UP NCR', repPin: '201001', prefixes: ['201'], tariff: 7.5, statePerKw: 15000, stateCap: 30000, stateMaxKw: 2 },
+      ];
+
+      // =====================================================================
+      // 2. VENDORS DEALING WITH BRANDS NEARBY
+      // =====================================================================
+      const VENDORS = [
+        { hub: 'gurugram', name: 'SolarSquare Energy', area: 'Gurugram, Manesar & Rewari', brands: ['Waaree', 'Adani', 'Tata Power'], phone: '+91 98300 03000', url: 'https://www.solarsquare.in/' },
+        { hub: 'gurugram', name: 'Amplus Solar', area: 'Gurugram & South Haryana', brands: ['Tata Power', 'Adani', 'Waaree'], phone: '+91 124 265 4999', url: 'https://www.amplussolar.com/' },
+        { hub: 'gurugram', name: 'Loop Solar', area: 'Gurugram, Nuh & Rewari', brands: ['Waaree', 'Loom Solar', 'UTL'], phone: '+91 99711 36369', url: 'https://loopsolar.com/' },
+        { hub: 'gurugram', name: 'Aravalli Clean Energy', area: 'Rewari & Mahendragarh', brands: ['Vikram', 'Waaree', 'Luminous'], phone: '+91 94162 55410', url: '' },
+        { hub: 'faridabad', name: 'Loom Solar Experience Hub', area: 'Faridabad HQ & Ballabgarh', brands: ['Loom Solar', 'UTL'], phone: '+91 87507 78800', url: 'https://www.loomsolar.com/' },
+        { hub: 'faridabad', name: 'SolarSquare NCR', area: 'Faridabad & Palwal', brands: ['Waaree', 'Adani', 'Tata Power'], phone: '+91 98300 03000', url: 'https://www.solarsquare.in/' },
+        { hub: 'faridabad', name: 'Brij Solar Solutions', area: 'Palwal & Faridabad Belt', brands: ['Waaree', 'Luminous', 'UTL'], phone: '+91 98130 77812', url: '' },
+        { hub: 'rohtak', name: 'Shri Mahavir Enterprises', area: 'Rohtak & Jhajjar', brands: ['Waaree', 'UTL', 'Luminous'], phone: '+91 94682 70047', url: '' },
+        { hub: 'rohtak', name: 'Maven Solar Systems', area: 'Rohtak & Central Haryana', brands: ['Adani', 'Waaree', 'Loom Solar'], phone: '+91 96717 99866', url: '' },
+        { hub: 'rohtak', name: 'Energy World Sonipat', area: 'Sonipat & Panipat Belt', brands: ['Tata Power', 'Waaree', 'Luminous'], phone: '+91 94666 00611', url: '' },
+        { hub: 'karnal_north', name: 'Jodha Power', area: 'Karnal & Kaithal', brands: ['Tata Power', 'Waaree', 'Adani'], phone: '+91 98120 11223', url: 'https://jodhapower.com/' },
+        { hub: 'karnal_north', name: 'Himalayan Solar', area: 'Ambala & Panchkula', brands: ['Waaree', 'Tata Power', 'Luminous'], phone: '+91 70277 94870', url: '' },
+        { hub: 'karnal_north', name: 'Solanand Solar System', area: 'Yamunanagar & Kurukshetra', brands: ['Waaree', 'Loom Solar', 'UTL'], phone: '+91 85338 00001', url: '' },
+        { hub: 'hisar', name: 'Divine Energies Solutions', area: 'Hisar & Fatehabad', brands: ['Waaree', 'Adani', 'Luminous'], phone: '+91 70150 14955', url: '' },
+        { hub: 'hisar', name: 'Divvy Solare Power', area: 'Hisar, Bhiwani & Charkhi Dadri', brands: ['Tata Power', 'Waaree', 'UTL'], phone: '+91 89010 77120', url: '' },
+        { hub: 'hisar', name: 'JM Power Technologies', area: 'Sirsa & Jind Hub', brands: ['Vikram', 'Waaree', 'UTL'], phone: '+91 98138 00566', url: '' },
+        { hub: 'delhi', name: 'Verde Solaire', area: 'South & Central Delhi', brands: ['Tata Power', 'Adani', 'Waaree'], phone: '+91 98112 34567', url: 'https://www.verdesolaire.com/' },
+        { hub: 'delhi', name: 'SolarSquare Energy Delhi', area: 'All Delhi NCT', brands: ['Waaree', 'Adani', 'Tata Power'], phone: '+91 98300 03000', url: 'https://www.solarsquare.in/' },
+        { hub: 'delhi', name: 'UTL Solar Delhi Hub', area: 'West & North Delhi', brands: ['UTL', 'Waaree', 'Vikram'], phone: '+91 85108 85885', url: 'https://www.upsinverter.com/utl/' },
+        { hub: 'up_ncr', name: 'Verde Solaire Noida', area: 'Noida & Greater Noida', brands: ['Tata Power', 'Adani', 'Waaree'], phone: '+91 98112 34567', url: 'https://www.verdesolaire.com/' },
+        { hub: 'up_ncr', name: 'SolarSquare UP NCR', area: 'Noida & Ghaziabad', brands: ['Waaree', 'Adani', 'Tata Power'], phone: '+91 98300 03000', url: 'https://www.solarsquare.in/' },
+        { hub: 'up_ncr', name: 'Divy Power Systems', area: 'Ghaziabad & Indirapuram', brands: ['Waaree', 'Luminous', 'UTL'], phone: '0120-4127027', url: '' },
+      ];
+
+      // =====================================================================
+      // 3. DATA: STORIES, PANEL TYPES, 10 PARTS, BRANDS, AUDIT, HELPLINES
+      // =====================================================================
+      const HIGHLIGHT_COORDS = {
+        panels: { x: 170, y: 72, w: 136, h: 54 },
+        dcdb: { x: 136, y: 134, w: 56, h: 36 },
+        inverter: { x: 136, y: 170, w: 78, h: 58 },
+        battery: { x: 222, y: 150, w: 78, h: 78 },
+        home: { x: 310, y: 134, w: 118, h: 98 },
+        netmeter: { x: 454, y: 164, w: 76, h: 56 },
+      };
+
+      function getStories(loc, pin) {
+        const subHi = loc.state === 'Delhi' ? '₹1,56,000 तक (केंद्र + दिल्ली)' : loc.state === 'UP NCR' ? '₹1,08,000 तक (केंद्र + यूपी)' : '₹78,000 तक (PM सूर्य घर)';
+        const subEn = loc.state === 'Delhi' ? 'up to Rs 1,56,000 (Central + Delhi)' : loc.state === 'UP NCR' ? 'up to Rs 1,08,000 (Central + UPNEDA)' : 'up to Rs 78,000 (PM Surya Ghar)';
+        return [
+          {
+            id: 0, tag: 'Story 1 • On-Grid', shortTitle: 'Sharma Ji ka 3-BHK', sub: 'On-Grid • Urban Home', badge: 'Max ROI',
+            title: 'Sharma Ji ka 3-BHK (On-Grid System)',
+            scenes: [
+              { heading: 'Scene 1: Sunlight Creates DC Power', focus: 'panels', showBatt: false, showGrid: true, gridCut: false, hi: 'शर्मा जी का बिजली बिल गर्मियों में ₹5,000 से ज़्यादा आता था। अब उनकी छत के 3 kW DCR पैनल सुबह से शाम तक धूप से DC बिजली बनाते हैं।', en: 'Sharma Ji ka bijli bill garmiyon mein 5,000 rupaye se zyada aata tha. Ab unki chhat ke 3 kW DCR panel subah se shaam tak dhoop se DC bijli banate hain.' },
+              { heading: 'Scene 2: Inverter Converts DC to Home AC', focus: 'inverter', showBatt: false, showGrid: true, gridCut: false, hi: 'यह DC बिजली सेफ्टी DCDB बॉक्स से होकर इनवर्टर में जाती है, जो इसे तुरंत घर के इस्तेमाल लायक AC बिजली में बदल देता है।', en: 'Yeh DC bijli safety DCDB box se hokar inverter mein jaati hai, jo ise turant ghar ke istemal layak AC bijli mein badal deta hai.' },
+              { heading: 'Scene 3: Running 1.5T AC on Midday Solar', focus: 'home', showBatt: false, showGrid: true, gridCut: false, hi: 'दोपहर में जब 1.5 टन इनवर्टर AC करीब 1,500 वॉट खींचता है, तो 3 से 5 kW सोलर सीधे धूप से AC चला देता है—ग्रिड बिल नहीं बढ़ता।', en: 'Dopahar mein jab 1.5 Ton inverter AC kareeb 1,500 Watt kheenchta hai, to 3 se 5 kW solar seedhe dhoop se AC chala deta hai.' },
+              { heading: 'Scene 4: Net Meter Banks Extra Units', focus: 'netmeter', showBatt: false, showGrid: true, gridCut: false, hi: 'जो बिजली घर में खर्च नहीं होती, वह बाई-डायरेक्शनल नेट मीटर के ज़रिये ग्रिड में जमा हो जाती है और रात में वही यूनिट वापस मिलती हैं।', en: 'Jo bijli ghar mein kharch nahi hoti, woh bi-directional net meter ke zariye grid mein jama ho jaati hai aur raat mein wapas mil jaati hai.' },
+              { heading: 'Scene 5: Subsidy & 3.5-Year Payback', focus: 'home', showBatt: false, showGrid: true, gridCut: false, hi: 'PM सूर्य घर सब्सिडी के बाद शर्मा जी का निवेश करीब 3.5 साल में वसूल हो जाता है, और अगले 21+ साल तक बिजली लगभग मुफ्त मिलती है।', en: 'PM Surya Ghar subsidy ke baad Sharma Ji ka nivesh kareeb 3.5 saal mein vasool ho jaata hai, aur agle 21+ saal tak bhari bachat hoti hai.' },
+            ],
+          },
+          {
+            id: 1, tag: 'Story 2 • Hybrid', shortTitle: 'Verma Parivar', sub: 'Hybrid • 1.5T AC Backup', badge: 'AC Backup',
+            title: 'Verma Parivar (Hybrid + 1.5 Ton AC Reality)',
+            scenes: [
+              { heading: 'Scene 1: Why On-Grid Pauses in Outages', focus: 'inverter', showBatt: false, showGrid: true, gridCut: true, hi: 'वर्मा परिवार के सेक्टर में रोज़ 2–4 घंटे बिजली कट होती है। आम ऑन-ग्रिड सिस्टम लाइनमैन की सुरक्षा के लिए कट होते ही बंद हो जाता है।', en: 'Verma parivar ke sector mein roz 2-4 ghante bijli cut hoti hai. Aam On-Grid system lineman safety ke liye cut hote hi band ho jaata hai.' },
+              { heading: 'Scene 2: Charging LiFePO4 Lithium Battery', focus: 'battery', showBatt: true, showGrid: true, gridCut: false, hi: 'इसलिए उन्होंने 5 kVA हाइब्रिड और 5 kWh लिथियम बैटरी लगवाई। दिन में सोलर पहले घर चलाता है और बैटरी को तेज़ी से फुल करता है।', en: 'Isliye unhone 5 kVA Hybrid aur 5 kWh Lithium battery lagwayi. Din mein solar pehle ghar chalata hai aur battery ko tezi se full karta hai.' },
+              { heading: 'Scene 3: 1.5 Ton AC on Battery Backup', focus: 'home', showBatt: true, showGrid: true, gridCut: true, hi: 'बिजली जाते ही लिथियम बैटरी पंखे, लाइट, Wi-Fi और ज़रूरत पड़ने पर 1.5 टन AC को भी 26°C इको मोड पर ~2.2 घंटे चलाती है।', en: 'Bijli jaate hi Lithium battery pankhe, light, Wi-Fi aur zaroorat padne par 1.5 Ton AC ko 26 degree Eco mode par ~2.2 ghante chalati hai.' },
+              { heading: 'Scene 4: Surplus Export Cuts Monthly Bill', focus: 'netmeter', showBatt: true, showGrid: true, gridCut: false, hi: 'बैटरी फुल होने के बाद बची हुई सोलर बिजली नेट मीटर से ग्रिड में एक्सपोर्ट होती है, जिससे मासिक बिल भी भारी कम होता है।', en: 'Battery full hone ke baad bachi hui solar bijli net meter se grid mein export hoti hai, jisse monthly bill bhi kam hota hai.' },
+              { heading: 'Scene 5: Hybrid Also Gets Subsidy!', focus: 'panels', showBatt: true, showGrid: true, gridCut: false, hi: 'DCR पैनल वाले ग्रिड-इंटरैक्टिव हाइब्रिड पर भी PM सूर्य घर सब्सिडी मिलती है—बस बैटरी की कीमत अलग से जुड़ती है।', en: 'DCR panel wale Grid-Interactive Hybrid par bhi PM Surya Ghar subsidy milti hai—bas battery ki keemat alag se judti hai.' },
+            ],
+          },
+          {
+            id: 2, tag: 'Story 3 • Off-Grid', shortTitle: 'Chaudhary Ji ka Farmhouse', sub: 'Off-Grid • Standalone', badge: 'No Grid',
+            title: 'Chaudhary Ji ka Farmhouse (Off-Grid System)',
+            scenes: [
+              { heading: 'Scene 1: Power Without Grid Lines', focus: 'panels', showBatt: true, showGrid: false, gridCut: false, hi: 'चौधरी जी के फार्महाउस पर बिजली की लाइन नहीं है। यहाँ ऑफ-ग्रिड सोलर बिना किसी खंभे या नेट मीटर के आज़ाद बिजली देता है।', en: 'Chaudhary Ji ke farmhouse par bijli ki line nahi hai. Yahan Off-Grid solar bina kisi khambe ya net meter ke azaad bijli deta hai.' },
+              { heading: 'Scene 2: MPPT Charges Battery Bank', focus: 'dcdb', showBatt: true, showGrid: false, gridCut: false, hi: 'पैनल से आने वाली DC बिजली MPPT कंट्रोलर के ज़रिये सीधे बड़ी बैटरी बैंक को सुरक्षित चार्ज करती है।', en: 'Panel se aane wali DC bijli MPPT controller ke zariye seedhe badi battery bank ko surakshit charge karti hai.' },
+              { heading: 'Scene 3: Night-Time Power from Batteries', focus: 'battery', showBatt: true, showGrid: false, gridCut: false, hi: 'सूरज डूबने के बाद भी पूरी रात फार्महाउस की लाइटें, पंखे और फ्रिज बैटरी बैंक से आराम से चलते हैं।', en: 'Suraj doobne ke baad bhi poori raat farmhouse ki lights, pankhe aur fridge battery bank se aaram se chalte hain.' },
+              { heading: 'Scene 4: Smart Battery Sizing', focus: 'home', showBatt: true, showGrid: false, gridCut: false, hi: 'ऑफ-ग्रिड में बैटरी का साइज़ रात के लोड के हिसाब से बड़ा चुनना ज़रूरी है, ताकि बादल वाले दिन भी बिजली कम न पड़े।', en: 'Off-Grid mein battery ka size raat ke load ke hisaab se bada chunna zaroori hai, taaki badal wale din bhi bijli kam na pade.' },
+              { heading: 'Scene 5: No Net Meter, No Subsidy', focus: 'inverter', showBatt: true, showGrid: false, gridCut: false, hi: 'याद रखें: ऑफ-ग्रिड सिस्टम ग्रिड से नहीं जुड़ता, इसलिए इस पर नेट मीटर और सरकारी सब्सिडी नहीं मिलती।', en: 'Yaad rakhein: Off-Grid system grid se nahi judta, isliye is par net meter aur sarkari subsidy nahi milti.' },
+            ],
+          },
+          {
+            id: 3, tag: `Story 4 • ${loc.name} (${pin})`, shortTitle: 'My Home Verdict', sub: `${loc.name} • ${loc.discom.split('/')[0]}`, badge: 'Your Area',
+            title: `My Home Verdict — ${loc.name} (${loc.discom})`,
+            scenes: [
+              { heading: `Scene 1: ${loc.name} DISCOM & Subsidy`, focus: 'netmeter', showBatt: false, showGrid: true, gridCut: false, hi: `${loc.name} (पिन ${pin}) में आपकी बिजली कंपनी ${loc.discom} है। यहाँ 3 kW DCR सोलर पर आपको ${subHi} की सब्सिडी मिल सकती है।`, en: `${loc.name} (Pin ${pin}) mein aapki bijli company ${loc.discom} hai. Yahan 3 kW DCR solar par aapko ${subEn} ki subsidy mil sakti hai.` },
+              { heading: 'Scene 2: 80-Micron GI Structure', focus: 'panels', showBatt: false, showGrid: true, gridCut: false, hi: '3 kW के लिए ~285 वर्ग फुट छाया-रहित छत चाहिए। हमेशा 80-माइक्रोन हॉट-डिप GI स्ट्रक्चर और केमिकल वॉटरप्रूफिंग ही लगवाएं।', en: '3 kW ke liye ~285 sq ft shadow-free chhat chahiye. Hamesha 80-micron Hot-Dip GI structure aur chemical waterproofing lagwayein.' },
+              { heading: 'Scene 3: Mandatory Safety Hardware', focus: 'dcdb', showBatt: false, showGrid: true, gridCut: false, hi: 'कोटेशन में ACDB/DCDB टाइप-2 SPD, लाइटनिंग अरेस्टर और 3 अलग कॉपर अर्थिंग पिट लिखवाकर लें।', en: 'Quotation mein ACDB/DCDB Type-2 SPD, lightning arrester aur 3 alag copper earthing pit likhwakar lein.' },
+              { heading: 'Scene 4: 2-Day Install & 30-Day DBT', focus: 'inverter', showBatt: false, showGrid: true, gridCut: false, hi: 'छत पर फिटिंग 2 दिन में हो जाती है। नेट मीटर लगने के ~30 दिन में सब्सिडी सीधे बैंक खाते में आ जाती है।', en: 'Chhat par fitting 2 din mein ho jaati hai. Net meter lagne ke ~30 din mein subsidy seedhe bank khate mein aa jaati hai.' },
+              { heading: 'Scene 5: Check Your Exact Cost Below', focus: 'home', showBatt: false, showGrid: true, gridCut: false, hi: 'अब Cost & Vendors टैब में जाकर अपना सही बजट, 5 ब्रांड और नज़दीकी वेंडर देखें!', en: 'Ab Cost & Vendors tab mein jaakar apna sahi budget, 5 brands aur nazdeeki vendors dekhein!' },
+            ],
+          },
+        ];
+      }
+
+      const PANEL_TYPES = [
+        {
+          name: '1. Polycrystalline', badge: 'Older Tech', badgeCls: 'pill-amber', eff: '16% – 17%',
+          verdict: 'Blue speckled cells; lower efficiency and higher heat drop. Avoid for new residential rooftops.',
+          svg: `<svg viewBox="0 0 260 104" style="width:100%; height:104px; border-radius:12px;"><rect x="4" y="4" width="252" height="96" rx="6" fill="#CBD5E1"/><rect x="10" y="10" width="240" height="84" rx="3" fill="#1D4ED8"/><polygon points="10,10 92,10 64,52 10,46" fill="#60A5FA" opacity="0.38"/><polygon points="148,10 250,10 206,60 126,44" fill="#1E3A8A" opacity="0.45"/><path d="M50 10V94M90 10V94M130 10V94M170 10V94M210 10V94M10 38H250M10 66H250" stroke="#E2E8F0" stroke-width="1.3"/></svg>`,
+        },
+        {
+          name: '2. Mono PERC', badge: 'Budget DCR', badgeCls: 'pill-blue', eff: '20% – 21%',
+          verdict: 'Dark black rounded-corner cells with reliable output. Good value if roof space is plentiful.',
+          svg: `<svg viewBox="0 0 260 104" style="width:100%; height:104px; border-radius:12px;"><rect x="4" y="4" width="252" height="96" rx="6" fill="#CBD5E1"/><rect x="10" y="10" width="240" height="84" rx="3" fill="#0F172A"/><path d="M50 10V94M90 10V94M130 10V94M170 10V94M210 10V94M10 38H250M10 66H250" stroke="#334155" stroke-width="1.2"/><g fill="#F8FAFC"><polygon points="50,34 54,38 50,42 46,38"/><polygon points="90,34 94,38 90,42 86,38"/><polygon points="130,34 134,38 130,42 126,38"/><polygon points="170,34 174,38 170,42 166,38"/><polygon points="210,34 214,38 210,42 206,38"/></g></svg>`,
+        },
+        {
+          name: '3. Bifacial Dual-Glass', badge: '+10–15% Rear Gain', badgeCls: 'pill-emerald', eff: '22% + Albedo',
+          verdict: 'Transparent dual-glass backing captures sunlight reflected off white terraces. Best on elevated structures.',
+          svg: `<svg viewBox="0 0 260 104" style="width:100%; height:104px; border-radius:12px;"><rect x="0" y="72" width="260" height="32" fill="#F1F5F9"/><text x="130" y="94" text-anchor="middle" fill="#64748B" font-size="8" font-weight="700">WHITE REFLECTIVE TERRACE</text><rect x="22" y="10" width="216" height="44" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/><path d="M60 76L72 56M130 76L130 56M200 76L188 56" stroke="#06B6D4" stroke-width="2.5"/></svg>`,
+        },
+        {
+          name: '4. N-Type TOPCon (DCR)', badge: '★ Recommended Pick', badgeCls: 'pill-amber', eff: '22.5% – 23.5%',
+          verdict: 'Ultra-dark sleek cells with lowest heat drop in 45°C+ NCR summers, 30-yr performance warranty & full subsidy.',
+          svg: `<svg viewBox="0 0 260 104" style="width:100%; height:104px; border-radius:12px;"><rect x="4" y="4" width="252" height="96" rx="6" fill="#090D16" stroke="#F59E0B" stroke-width="2.5"/><rect x="10" y="10" width="240" height="84" rx="2" fill="#020617"/><path d="M38 10V94M66 10V94M94 10V94M122 10V94M150 10V94M178 10V94M206 10V94M234 10V94" stroke="#1E293B" stroke-width="1"/><line x1="10" y1="52" x2="250" y2="52" stroke="#F59E0B" stroke-width="1.5"/></svg>`,
+        },
+        {
+          name: '5. Half-Cut Mono', badge: 'Shade Resilient', badgeCls: 'pill-purple', eff: '21% – 21.5%',
+          verdict: 'Split twin-circuit layout keeps half the panel generating even if a parapet casts partial shade.',
+          svg: `<svg viewBox="0 0 260 104" style="width:100%; height:104px; border-radius:12px;"><rect x="4" y="4" width="252" height="96" rx="6" fill="#CBD5E1"/><rect x="10" y="10" width="240" height="84" rx="3" fill="#111827"/><rect x="10" y="49" width="240" height="6" fill="#E2E8F0"/><rect x="110" y="46" width="40" height="12" rx="2" fill="#F59E0B"/><text x="130" y="54.5" text-anchor="middle" fill="#0F172A" font-size="6.5" font-weight="800">TWIN</text></svg>`,
+        },
+      ];
+
+      const TEN_PARTS = [
+        { n: '01', t: 'DCR / ALMM Solar Panels', what: 'Indian-made modules capturing sunlight for 25–30 years.', spec: 'Demand "MNRE DCR-Compliant ALMM Listed Modules" in writing.' },
+        { n: '02', t: 'BIS-Certified Inverter', what: 'Smart wall unit converting DC solar power to home AC power.', spec: 'BIS-certified, IP65 weatherproof, 5–10 yr warranty + Wi-Fi app.' },
+        { n: '03', t: '80-Micron Hot-Dip GI Structure', what: 'Rust-proof steel mounting frame anchored to your terrace.', spec: '80-micron Hot-Dip GI + chemical anchor fasteners & waterproofing.' },
+        { n: '04', t: 'UV-Resistant Copper Cables', what: 'Sun-proof tin-coated copper solar wires (4 sq mm / 6 sq mm).', spec: 'TUV-certified UV Copper (never accept aluminum wire).' },
+        { n: '05', t: 'ACDB & DCDB with Type-2 SPD', what: 'Protective breaker & surge-arrestor boxes on DC and AC sides.', spec: 'IP65 enclosure with Type-2 SPD & DC fuses.' },
+        { n: '06', t: '3 Separate Earthing Pits', what: 'Three independent copper-bonded pits (AC, DC, Lightning).', spec: '3 separate pits with chemical backfill.' },
+        { n: '07', t: 'Copper Lightning Arrester', what: 'Copper spike above panels diverting monsoon lightning safely.', spec: 'Dedicated LA connected to its own earthing pit.' },
+        { n: '08', t: 'Bi-Directional Net Meter', what: 'Two-way DISCOM smart meter crediting exported units.', spec: 'DISCOM-approved bi-directional meter with test report.' },
+        { n: '09', t: 'Battery Bank (Hybrid/Off-Grid)', what: 'Optional backup storage for power-cut-prone areas.', spec: 'LiFePO4 Lithium (10-yr life) preferred over Tubular.' },
+        { n: '10', t: 'Finishing Essentials', what: 'IP68 MC4 connectors, UV conduits, earthing strips & danger plates.', spec: 'Crimped MC4 plugs — no taped roof wire joints.' },
+      ];
+
+      const INSTALL_STEPS = [
+        { s: 'Step 1', t: 'Site & Shadow Survey', d: '3D shadow check & roof layout for maximum daily sun.' },
+        { s: 'Step 2', t: 'Portal Registration', d: 'Register on pmsuryaghar.gov.in with DISCOM consumer ID.' },
+        { s: 'Step 3', t: 'DISCOM Feasibility', d: 'Online technical approval from DHBVN / UHBVN / BSES / PVVNL.' },
+        { s: 'Step 4', t: '2-Day Roof Install', d: 'GI structure, waterproofing, DCR panels, inverter & 3 earthing pits.' },
+        { s: 'Step 5', t: 'Inspection & Net Meter', d: 'DISCOM safety inspection & bi-directional net meter activation.' },
+        { s: 'Step 6', t: 'DBT Subsidy Credit', d: 'Commissioning upload & ₹30k–₹1.56L credited in ~30 days.' },
+      ];
+
+      const DEFAULT_APPLIANCES = [
+        { name: '1.5 Ton Inverter AC', watts: 1500, qty: 1, hrs: 4 },
+        { name: 'Ceiling Fans', watts: 75, qty: 3, hrs: 10 },
+        { name: 'Refrigerator', watts: 200, qty: 1, hrs: 10 },
+        { name: 'LED Lights', watts: 15, qty: 6, hrs: 6 },
+        { name: 'TV & Wi-Fi', watts: 150, qty: 1, hrs: 6 },
+        { name: 'Air Cooler', watts: 200, qty: 0, hrs: 6 },
+        { name: 'Geyser / Water Motor', watts: 2000, qty: 0, hrs: 1 },
+      ];
+
+      const BENCHMARKS = {
+        1: 72000, 2: 138000, 3: 195000, 4: 255000, 5: 310000, 6: 370000, 8: 485000, 10: 595000,
+      };
+
+      const BRANDS = [
+        { id: 'tata', name: 'Tata Power Solar', panel: '550W–580W TOPCon DCR', inv: 'Tata Power / Solis BIS', eff: '22.3%', service: '4.8/5 • Strongest Corporate Service', warranty: '12 Yr Prod / 25 Yr Power', mult: 1.10, url: 'https://www.tatapowersolar.com' },
+        { id: 'waaree', name: 'Waaree Energies', panel: '580W N-Type TOPCon DCR', inv: 'Waaree / Sungrow BIS', eff: '22.8%', service: '4.6/5 • Widest Haryana & NCR Reach', warranty: '12 Yr Prod / 30 Yr Power', mult: 0.97, url: 'https://www.waaree.com' },
+        { id: 'adani', name: 'Adani Solar', panel: '575W TOPCon / Bifacial DCR', inv: 'Sungrow / GoodWe BIS', eff: '22.5%', service: '4.4/5 • High Output & Warranty', warranty: '15 Yr Prod / 30 Yr Power', mult: 1.04, url: 'https://www.adanisolar.com' },
+        { id: 'loom', name: 'Loom Solar', panel: '550W Shark Bifacial DCR', inv: 'Loom Fusion Hybrid / On-Grid', eff: '21.9%', service: '4.5/5 • Direct NCR Support (Faridabad)', warranty: '10 Yr Prod / 25 Yr Power', mult: 1.03, url: 'https://www.loomsolar.com' },
+        { id: 'vikram', name: 'Vikram Solar + Luminous / UTL', panel: '570W Hypersol TOPCon DCR', inv: 'Luminous NXi / UTL Gamma+', eff: '22.4%', service: '4.5/5 • Deepest Haryana Town Reach', warranty: '12 Yr Prod / 27 Yr Power', mult: 0.95, url: 'https://www.vikramsolar.com' },
+      ];
+
+      const AUDIT_CHECKS = [
+        { label: 'DCR Certificate in writing (Mandatory for Subsidy)', critical: true, checked: true },
+        { label: 'Exact ALMM-listed panel model & wattage mentioned', critical: false, checked: true },
+        { label: 'BIS-certified Inverter model & 5–10 yr warranty stated', critical: false, checked: true },
+        { label: '80-Micron Hot-Dip GI Structure + Chemical Waterproofing', critical: true, checked: true },
+        { label: 'ACDB & DCDB with Type-2 Surge Protection (SPD)', critical: true, checked: true },
+        { label: '3 Separate Earthing Pits + Copper Lightning Arrester', critical: true, checked: false },
+        { label: 'Bi-Directional Net Meter & DISCOM liaison included', critical: false, checked: true },
+        { label: 'PM Surya Ghar Portal registration & subsidy filing included', critical: false, checked: true },
+        { label: 'Clear 5-yr workmanship / AMC & cleaning terms', critical: false, checked: false },
+        { label: 'No hidden extra wiring, scaffolding, or transport charges', critical: false, checked: false },
+      ];
+
+      const HELPLINES = [
+        { name: 'PM Surya Ghar National Helpline', area: 'Central Subsidy Portal (pmsuryaghar.gov.in)', phones: ['15555'] },
+        { name: 'DHBVN (South Haryana)', area: 'Gurugram, Faridabad, Hisar, Sirsa, Bhiwani, Jind', phones: ['1912', '1800-180-4334'] },
+        { name: 'UHBVN (North Haryana)', area: 'Rohtak, Karnal, Panipat, Sonipat, Ambala, Panchkula', phones: ['1912', '1800-180-1550'] },
+        { name: 'BSES Rajdhani / Yamuna (Delhi)', area: 'South, West & East Delhi', phones: ['19123', '19122'] },
+        { name: 'Tata Power-DDL (Delhi)', area: 'North & North-West Delhi', phones: ['19124'] },
+        { name: 'PVVNL / NPCL (UP NCR)', area: 'Noida, Greater Noida & Ghaziabad', phones: ['1912'] },
+      ];
+
+      const FAQS = [
+        { q: 'How long does PM Surya Ghar subsidy take to reach my bank account?', a: 'Once your DISCOM inspects the plant and activates the bi-directional net meter, the central subsidy is credited directly to your bank account within ~30 days.' },
+        { q: 'Does a Hybrid solar system with battery also qualify for subsidy?', a: 'Yes! Grid-Interactive Hybrid systems using Indian-made DCR panels qualify for ₹30k/₹60k/₹78k central subsidy on the solar+inverter portion. Battery cost is separate.' },
+        { q: 'Will rooftop mounting holes cause monsoon ceiling leakage?', a: 'Not when installed with chemical anchor fasteners and elastomeric waterproofing sealant around every baseplate.' },
+        { q: 'Can a 3 kW system run my 1.5 Ton Inverter AC?', a: 'On an On-Grid 3 kW system while grid power is ON, yes. During a power cut, running a 1.5 Ton AC (~1,500W) requires a 5 kVA Hybrid inverter with a 5 kWh Lithium battery.' },
+      ];
+
+      // =====================================================================
+      // 4. STATE & HELPERS
+      // =====================================================================
+      const state = {
+        section: 'know', ksub: 'systems', locId: 'gurugram', pin: '122001', pinValid: true,
+        fcut: 'rare', fsub: 'yes', fbill: 3500,
+        storyIdx: 0, sceneIdx: 0, isPlaying: false, sceneElapsed: 0, sceneDuration: 7000,
+        simPowerCut: false, rate: 1.0, vlang: 'hi', muted: false, autoplayAll: true,
+        upNextActive: false, upNextElapsed: 0,
+        cmode: 'size', stype: 'on_grid', watts: 3000, bill: 3500, emiYears: 5,
+        appliances: DEFAULT_APPLIANCES.map((a) => ({ ...a })),
+        simAc: 1, simEss: 350, simChem: 'lfp5', simInv: 5,
+        auditChecks: AUDIT_CHECKS.map((c) => ({ ...c })),
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+      const getLoc = () => LOCATIONS.find((l) => l.id === state.locId) || LOCATIONS[0];
+      const fmtSec = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+      function getMedCost(kw) {
+        const ks = Object.keys(BENCHMARKS).map(Number).sort((a, b) => a - b);
+        const near = ks.find((k) => k >= kw) || ks[ks.length - 1];
+        return Math.round(BENCHMARKS[near] * (kw / near));
+      }
+
+      function getActiveKw() {
+        const loc = getLoc();
+        if (state.cmode === 'size') return Math.max(1, Math.min(10, Number((state.watts / 1000).toFixed(1))));
+        if (state.cmode === 'bill') return Math.min(10, Math.max(1, Math.ceil(state.bill / loc.tariff / 120)));
+        let daily = 0;
+        state.appliances.forEach((a) => { daily += (a.watts * a.qty * a.hrs) / 1000; });
+        return Math.min(10, Math.max(1, Math.ceil(daily / 4)));
+      }
+
+      // Live Countdown to 31 March 2027
+      try {
+        const daysLeft = Math.max(0, Math.ceil((new Date('2027-03-31T23:59:59+05:30') - new Date()) / 86400000));
+        $('countdown-pill').textContent = `⏳ ${daysLeft} days left`;
+      } catch (_) {}
+
+      let toastTimer = null;
+      function showToast(msg) {
+        $('toast-text').textContent = msg;
+        $('toast').classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 3500);
+      }
+      $('toast-close').addEventListener('click', () => $('toast').classList.add('hidden'));
+
+      // =====================================================================
+      // 5. PASSCODE GATE
+      // =====================================================================
+      const passInput = $('passcode-input');
+      $('toggle-pass-btn').addEventListener('click', (e) => {
+        const isPwd = passInput.type === 'password';
+        passInput.type = isPwd ? 'text' : 'password';
+        e.target.textContent = isPwd ? 'Hide' : 'Show';
+      });
+      function unlock() {
+        try { sessionStorage.setItem('sc_beta_v11', '1'); } catch (_) {}
+        $('lock-screen').classList.add('hidden');
+        $('app-shell').classList.remove('hidden');
+        applyPin(state.pin);
+      }
+      function lock() {
+        stopPlayback();
+        try { sessionStorage.removeItem('sc_beta_v11'); } catch (_) {}
+        passInput.value = '';
+        $('passcode-error').classList.add('hidden');
+        $('app-shell').classList.add('hidden');
+        $('lock-screen').classList.remove('hidden');
+      }
+      try { if (sessionStorage.getItem('sc_beta_v11') === '1') unlock(); } catch (_) {}
+      $('unlock-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (passInput.value.trim().toUpperCase() === CONFIG.BETA_PASSCODE) unlock();
+        else $('passcode-error').classList.remove('hidden');
+      });
+      $('relock-btn').addEventListener('click', lock);
+
+      // =====================================================================
+      // 6. NAVIGATION & LOCATION / PIN VALIDATION
+      // =====================================================================
+      const SECTION_NAMES = {
+        know: 'Know Before You Invest',
+        calculator: 'Cost & Vendors',
+        battery: 'AC on Battery',
+        audit: 'Quote Auditor',
+        cleaning: 'Cleaning & AMC (Coming Soon)',
+        support: 'Support & Helplines',
+      };
+      const KSUB_NAMES = {
+        systems: 'Compare Solar Systems',
+        videos: 'Real-Life Video Stories',
+        panels: '5 Solar Panel Types',
+        parts: '10 Parts, Install & Roof',
+        subsidy: '2026–27 Subsidies & 7% Loan',
+      };
+
+      function switchSection(id) {
+        if (id !== 'know') stopPlayback();
+        state.section = id;
+        document.querySelectorAll('.app-sec').forEach((s) => s.classList.add('hidden'));
+        const target = $('sec-' + id);
+        if (target) target.classList.remove('hidden');
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.nav === id));
+        renderContextBar();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchSection(b.dataset.nav)));
+      document.querySelectorAll('[data-footnav]').forEach((b) => b.addEventListener('click', () => switchSection(b.dataset.footnav)));
+      document.querySelectorAll('.goto-calc-btn').forEach((b) => b.addEventListener('click', () => switchSection('calculator')));
+      $('brand-home-btn').addEventListener('click', () => switchSection('know'));
+
+      // Populate grouped district dropdown
+      const distSelect = $('district-select');
+      (function buildDistricts() {
+        const groups = {};
+        LOCATIONS.forEach((l) => { if (!groups[l.group]) groups[l.group] = []; groups[l.group].push(l); });
+        distSelect.innerHTML = Object.entries(groups)
+          .map(([g, list]) => `<optgroup label="${g}">${list.map((l) => `<option value="${l.id}">${l.name} (${l.discom})</option>`).join('')}</optgroup>`)
+          .join('');
+      })();
+
+      $('location-pill-btn').addEventListener('click', () => $('location-bar').classList.toggle('hidden'));
+      $('close-location-bar').addEventListener('click', () => { if (state.pinValid) $('location-bar').classList.add('hidden'); });
+
+      function validatePin(pin) {
+        if (!/^\d{6}$/.test(pin)) return { ok: false, msg: `Pin "${pin || 'empty'}" must be 6 digits.`, loc: null };
+        const n = Number(pin), p3 = Number(pin.slice(0, 3));
+        const isHR = ((p3 >= 121 && p3 <= 127) || (p3 >= 131 && p3 <= 136)) && n % 1000 !== 0;
+        const isDL = n >= 110001 && n <= 110099;
+        const isUP = n >= 201001 && n <= 201318;
+        if (!isHR && !isDL && !isUP) return { ok: false, msg: `Pin "${pin}" is outside Haryana, Delhi NCT & UP NCR.`, loc: null };
+        let best = null, len = 0;
+        for (const loc of LOCATIONS) {
+          for (const pref of loc.prefixes) {
+            if (pin.startsWith(pref) && pref.length > len) { best = loc; len = pref.length; }
+          }
+        }
+        return { ok: true, msg: '', loc: best || LOCATIONS[0] };
+      }
+
+      function applyPin(pin) {
+        const res = validatePin(pin);
+        state.pinValid = res.ok;
+        const loc = getLoc();
+        $('autofix-pin-btn').textContent = `Auto-Fix Pin (${loc.repPin})`;
+        $('download-report-btn').disabled = !res.ok;
+        $('calc-download-btn').disabled = !res.ok;
+
+        if (res.ok && res.loc) {
+          state.locId = res.loc.id;
+          distSelect.value = res.loc.id;
+          $('pin-input-wrap').classList.remove('invalid');
+          $('pin-error-bar').classList.add('hidden');
+          $('location-pill-text').textContent = `${res.loc.name} • ${res.loc.discom.split('/')[0].trim()} • ${pin}`;
+        } else {
+          $('location-bar').classList.remove('hidden');
+          $('pin-input-wrap').classList.add('invalid');
+          $('pin-error-msg').textContent = res.msg;
+          $('pin-error-bar').classList.remove('hidden');
+          $('location-pill-text').textContent = `Fix Pin • ${pin || '—'}`;
+        }
+        renderAll();
+      }
+
+      $('pin-input').addEventListener('input', (e) => {
+        const clean = e.target.value.replace(/\D/g, '').slice(0, 6);
+        state.pin = clean;
+        e.target.value = clean;
+        applyPin(clean);
+      });
+      distSelect.addEventListener('change', (e) => {
+        state.locId = e.target.value;
+        const loc = getLoc();
+        state.pin = loc.repPin;
+        $('pin-input').value = loc.repPin;
+        applyPin(loc.repPin);
+      });
+      $('autofix-pin-btn').addEventListener('click', () => {
+        const loc = getLoc();
+        state.pin = loc.repPin;
+        $('pin-input').value = loc.repPin;
+        applyPin(loc.repPin);
+        showToast(`Pin auto-fixed to ${loc.repPin} (${loc.name})`);
+      });
+
+      function renderContextBar() {
+        const loc = getLoc();
+        $('ctx-section-name').textContent = state.section === 'know' ? `${SECTION_NAMES.know} · ${KSUB_NAMES[state.ksub]}` : SECTION_NAMES[state.section];
+        $('ctx-location-name').textContent = `${loc.name} (${state.pin || '—'}), ${loc.state}`;
+        $('ctx-discom-badge').textContent = loc.discom;
+        const maxSub = loc.state === 'Delhi' ? '₹1,56,000 (Central + Delhi)' : loc.state === 'UP NCR' ? '₹1,08,000 (Central + UPNEDA)' : '₹78,000 (PM Surya Ghar)';
+        $('ctx-subsidy-pill').textContent = `Active Subsidy: Up to ${maxSub}`;
+      }
+
+      // =====================================================================
+      // 7. KNOW BEFORE YOU INVEST SUB-TABS & SYSTEM FINDER
+      // =====================================================================
+      function switchKsub(sub, scrollTop) {
+        if (sub !== 'videos') stopPlayback();
+        state.ksub = sub;
+        document.querySelectorAll('.kbyi-pane').forEach((p) => p.classList.add('hidden'));
+        $('ksub-' + sub).classList.remove('hidden');
+        document.querySelectorAll('.kbyi-top-btn').forEach((b) => b.classList.toggle('active', b.dataset.ksub === sub));
+        document.querySelectorAll('.kbyi-bot-btn').forEach((b) => {
+          b.className = b.dataset.ksub === sub ? 'kbyi-bot-btn btn btn-sm btn-primary' : 'kbyi-bot-btn btn btn-sm btn-outline';
+        });
+        renderContextBar();
+        if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.kbyi-top-btn').forEach((b) => b.addEventListener('click', () => switchKsub(b.dataset.ksub, false)));
+      document.querySelectorAll('.kbyi-bot-btn').forEach((b) => b.addEventListener('click', () => switchKsub(b.dataset.ksub, true)));
+
+      let finderTarget = 'on_grid';
+      document.querySelectorAll('.fcut-btn').forEach((b) => b.addEventListener('click', () => { state.fcut = b.dataset.fcut; renderSystemsTab(); }));
+      document.querySelectorAll('.fsub-btn').forEach((b) => b.addEventListener('click', () => { state.fsub = b.dataset.fsub; renderSystemsTab(); }));
+      document.querySelectorAll('.fbill-btn').forEach((b) => b.addEventListener('click', () => { state.fbill = Number(b.dataset.fbill); renderSystemsTab(); }));
+      $('finder-jump-btn').addEventListener('click', () => {
+        state.stype = finderTarget === 'hybrid' ? 'hybrid' : 'on_grid';
+        state.cmode = 'bill';
+        state.bill = state.fbill;
+        $('bill-slider').value = state.fbill;
+        renderCalculator();
+        switchSection('calculator');
+      });
+
+      function renderSystemsTab() {
+        document.querySelectorAll('.fcut-btn').forEach((b) => { b.className = b.dataset.fcut === state.fcut ? 'fcut-btn btn btn-sm btn-primary' : 'fcut-btn btn btn-sm btn-outline'; });
+        document.querySelectorAll('.fsub-btn').forEach((b) => { b.className = b.dataset.fsub === state.fsub ? 'fsub-btn btn btn-sm btn-primary' : 'fsub-btn btn btn-sm btn-outline'; });
+        document.querySelectorAll('.fbill-btn').forEach((b) => { b.className = Number(b.dataset.fbill) === state.fbill ? 'fbill-btn btn btn-sm btn-primary' : 'fbill-btn btn btn-sm btn-outline'; });
+
+        let best = 'on_grid', verdict = 'On-Grid Solar is your best investment: unlocks full PM Surya Ghar + State subsidies with fastest ~3.5-year payback.';
+        if (state.fcut === 'nogrid') { best = 'off_grid'; verdict = 'Off-Grid Solar is your match: 100% standalone power for farmhouses or plots without grid lines.'; }
+        else if (state.fcut === 'daily') { best = 'hybrid'; verdict = 'Grid-Interactive Hybrid (LiFePO4) is your match: seamless power-cut backup AND still qualifies for PM Surya Ghar subsidy on DCR panels.'; }
+        finderTarget = best;
+        $('finder-match-pill').textContent = `Recommended: ${best === 'on_grid' ? 'On-Grid Solar' : best === 'hybrid' ? 'Hybrid Solar' : 'Off-Grid Solar'}`;
+        $('finder-verdict-box').textContent = verdict;
+
+        const cards = [
+          { id: 'on_grid', t: 'On-Grid Solar', b: 'Fastest ROI (~3.5 Yrs)', bc: 'pill-emerald', d: 'Powers home in daytime & exports extra units to DISCOM via Net Meter. Full subsidy.' },
+          { id: 'hybrid', t: 'Hybrid Solar (Lithium)', b: 'AC + Power-Cut Proof', bc: 'pill-blue', d: 'Powers home, charges LiFePO4 battery & exports extra units. Subsidy on DCR solar+inverter.' },
+          { id: 'off_grid', t: 'Off-Grid Solar', b: '100% Standalone', bc: 'pill-amber', d: 'Standalone panels directly charging batteries with zero grid connection. No subsidy.' },
+        ];
+        $('systems-hero-grid').innerHTML = cards.map((c) => `
+          <article class="card stack-sm" style="${c.id === best ? 'border:2px solid #059669;' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <h3 style="font-size:17px; color:#0F2922;">${c.t}</h3>
+              <span class="pill ${c.bc}">${c.b}</span>
+            </div>
+            <p style="font-size:13px; color:#475569;">${c.d}</p>
+          </article>
+        `).join('');
+      }
+
+      // Render Static Panel Types, 10 Parts & 6 Steps
+      $('panel-types-grid').innerHTML = PANEL_TYPES.map((p) => `
+        <article class="card stack-sm">
+          ${p.svg}
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div><h3 style="font-size:16px; color:#0F2922;">${p.name}</h3><span style="font-size:12px; font-weight:700; color:#059669;">Efficiency: ${p.eff}</span></div>
+            <span class="pill ${p.badgeCls}">${p.badge}</span>
+          </div>
+          <p style="font-size:13px; color:#475569;">${p.verdict}</p>
+        </article>
+      `).join('');
+
+      $('ten-parts-grid').innerHTML = TEN_PARTS.map((c) => `
+        <article class="card stack-sm">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="pill pill-amber" style="font-family:monospace;">${c.n}</span>
+            <h3 style="font-size:15.5px; color:#0F2922;">${c.t}</h3>
+          </div>
+          <p style="font-size:13px; color:#334155;">${c.what}</p>
+          <p style="font-size:12px; color:#065F46; background:#ECFDF5; padding:8px 10px; border-radius:10px;"><strong>Spec:</strong> ${c.spec}</p>
+        </article>
+      `).join('');
+
+      $('install-steps-grid').innerHTML = INSTALL_STEPS.map((st) => `
+        <div class="card-soft stack-sm">
+          <span class="pill pill-dark" style="align-self:flex-start;">${st.s}</span>
+          <strong style="font-size:14px; color:#0F2922;">${st.t}</strong>
+          <p style="font-size:12.5px; color:#475569;">${st.d}</p>
+        </div>
+      `).join('');
+
+      // =====================================================================
+      // 8. CONTINUOUS AUTO-PLAY VIDEO ENGINE (50ms MASTER TIMER + SPEECH)
+      // =====================================================================
+      let audioCtx = null, masterTicker = null;
+      const UPNEXT_MS = 2500;
+
+      function calcSceneDuration(sc) {
+        const words = (sc.en || '').trim().split(/\s+/).length;
+        return Math.round(Math.max(6000, Math.min(8800, words * 270)) / state.rate);
+      }
+
+      function playChime() {
+        if (state.muted) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          g.gain.setValueAtTime(0.05, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.2);
+        } catch (_) {}
+      }
+
+      function cancelSpeech() {
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+        window._scUtterances = [];
+      }
+
+      function stopPlayback() {
+        state.isPlaying = false;
+        state.upNextActive = false;
+        clearInterval(masterTicker);
+        masterTicker = null;
+        cancelSpeech();
+        $('vid-play-btn').textContent = '▶ Play';
+        $('vid-eq').classList.remove('eq-playing');
+        $('vid-upnext-overlay').classList.add('hidden');
+      }
+
+      function speakScene(sc) {
+        cancelSpeech();
+        if (state.muted || !('speechSynthesis' in window)) return;
+        try {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const hiV = voices.find((v) => (v.lang || '').toLowerCase().startsWith('hi'));
+          const enV = voices.find((v) => (v.lang || '').toLowerCase().startsWith('en-in')) || voices.find((v) => (v.lang || '').toLowerCase().startsWith('en'));
+          const useHi = state.vlang === 'hi' && hiV;
+          const u = new SpeechSynthesisUtterance(useHi ? sc.hi : sc.en);
+          u.lang = useHi ? hiV.lang : (enV ? enV.lang : 'en-IN');
+          u.rate = state.rate;
+          if (useHi) u.voice = hiV; else if (enV) u.voice = enV;
+          window._scUtterances.push(u);
+          u.onstart = () => { $('vid-audio-badge').textContent = useHi ? '🎙️ Hindi Voiceover Active' : '🎙️ Hinglish Voiceover Active'; };
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
+      function advanceScene() {
+        const stories = getStories(getLoc(), state.pin || getLoc().repPin);
+        const story = stories[state.storyIdx];
+        if (state.sceneIdx < story.scenes.length - 1) {
+          state.sceneIdx++;
+          state.sceneElapsed = 0;
+          state.sceneDuration = calcSceneDuration(story.scenes[state.sceneIdx]);
+          playChime();
+          renderVideoStage();
+          speakScene(story.scenes[state.sceneIdx]);
+        } else {
+          cancelSpeech();
+          if (state.autoplayAll && state.storyIdx < stories.length - 1) {
+            state.upNextActive = true;
+            state.upNextElapsed = 0;
+            $('upnext-title').textContent = stories[state.storyIdx + 1].title;
+            $('vid-upnext-overlay').classList.remove('hidden');
+          } else {
+            stopPlayback();
+            showToast('All 4 stories completed! Check your exact savings in Cost & Vendors.');
+          }
+        }
+      }
+
+      function startNextStoryNow() {
+        const stories = getStories(getLoc(), state.pin || getLoc().repPin);
+        state.upNextActive = false;
+        $('vid-upnext-overlay').classList.add('hidden');
+        state.storyIdx = (state.storyIdx + 1) % stories.length;
+        state.sceneIdx = 0;
+        state.sceneElapsed = 0;
+        state.sceneDuration = calcSceneDuration(stories[state.storyIdx].scenes[0]);
+        playChime();
+        renderStoryCards();
+        renderVideoStage();
+        speakScene(stories[state.storyIdx].scenes[0]);
+      }
+
+      function startPlayback() {
+        $('vid-start-overlay').classList.add('hidden');
+        const stories = getStories(getLoc(), state.pin || getLoc().repPin);
+        const sc = stories[state.storyIdx].scenes[state.sceneIdx];
+        state.sceneDuration = calcSceneDuration(sc);
+        state.isPlaying = true;
+        state.upNextActive = false;
+        $('vid-play-btn').textContent = '⏸ Pause';
+        $('vid-eq').classList.add('eq-playing');
+        playChime();
+        renderVideoStage();
+        speakScene(sc);
+
+        clearInterval(masterTicker);
+        masterTicker = setInterval(() => {
+          if (!state.isPlaying) return;
+          if (state.upNextActive) {
+            state.upNextElapsed += 50;
+            $('upnext-sec').textContent = Math.max(0, (UPNEXT_MS - state.upNextElapsed) / 1000).toFixed(1);
+            $('upnext-bar').style.width = `${Math.min(100, (state.upNextElapsed / UPNEXT_MS) * 100)}%`;
+            if (state.upNextElapsed >= UPNEXT_MS) startNextStoryNow();
+            return;
+          }
+          state.sceneElapsed += 50;
+          updateProgressUI();
+          if (state.sceneElapsed >= state.sceneDuration) advanceScene();
+        }, 50);
+      }
+
+      function updateProgressUI() {
+        const scenes = getStories(getLoc(), state.pin || getLoc().repPin)[state.storyIdx].scenes;
+        let tot = 0, el = 0;
+        scenes.forEach((sc, i) => {
+          const d = calcSceneDuration(sc);
+          tot += d;
+          if (i < state.sceneIdx) el += d;
+          else if (i === state.sceneIdx) el += Math.min(d, state.sceneElapsed);
+          const f = $('seg-fill-' + i);
+          if (f) f.style.width = `${i < state.sceneIdx ? 100 : i === state.sceneIdx ? Math.min(100, (state.sceneElapsed / d) * 100) : 0}%`;
+        });
+        $('vid-clock').textContent = `${fmtSec(el)} / ${fmtSec(tot)}`;
+      }
+
+      function renderStoryCards() {
+        const stories = getStories(getLoc(), state.pin || getLoc().repPin);
+        const grid = $('story-selector-grid');
+        grid.innerHTML = stories.map((st) => `
+          <button type="button" data-st="${st.id}" class="story-card-btn card" style="text-align:left; padding:14px; ${st.id === state.storyIdx ? 'background:#0F2922; color:#FFFFFF; border-color:#0F2922;' : ''}">
+            <span class="pill ${st.id === state.storyIdx ? 'pill-amber' : 'pill-emerald'}">${st.badge}</span>
+            <div style="font-weight:800; font-size:14px; margin-top:8px;">${st.shortTitle}</div>
+            <div style="font-size:11.5px; opacity:0.8; margin-top:2px;">${st.sub}</div>
+          </button>
+        `).join('');
+        grid.querySelectorAll('.story-card-btn').forEach((b) => b.addEventListener('click', () => {
+          const was = state.isPlaying;
+          stopPlayback();
+          state.storyIdx = Number(b.dataset.st);
+          state.sceneIdx = 0; state.sceneElapsed = 0;
+          renderStoryCards(); renderVideoStage();
+          if (was) startPlayback();
+        }));
+      }
+
+      function renderVideoStage() {
+        const loc = getLoc();
+        const story = getStories(loc, state.pin || loc.repPin)[state.storyIdx];
+        const sc = story.scenes[state.sceneIdx];
+        const isCut = state.simPowerCut || sc.gridCut;
+
+        $('vid-story-tag').textContent = story.tag;
+        $('vid-story-title').textContent = story.title;
+        $('vid-scene-counter').textContent = `Scene ${state.sceneIdx + 1} of ${story.scenes.length}`;
+        $('vid-scene-heading').textContent = sc.heading;
+        $('vid-sub-hi').textContent = sc.hi;
+        $('vid-sub-hinglish').textContent = sc.en;
+        $('svg-discom-txt').textContent = loc.discom.split('/')[0].trim();
+
+        const segWrap = $('vid-segments');
+        segWrap.innerHTML = story.scenes.map((_, i) => `
+          <button type="button" data-seg="${i}" class="seg-track" aria-label="Scene ${i + 1}">
+            <div id="seg-fill-${i}" class="seg-fill" style="width:${i < state.sceneIdx ? 100 : 0}%"></div>
+          </button>
+        `).join('');
+        segWrap.querySelectorAll('.seg-track').forEach((b) => b.addEventListener('click', () => {
+          const was = state.isPlaying;
+          stopPlayback();
+          state.sceneIdx = Number(b.dataset.seg);
+          state.sceneElapsed = 0;
+          renderVideoStage();
+          if (was) startPlayback();
+        }));
+        updateProgressUI();
+
+        const c = HIGHLIGHT_COORDS[sc.focus] || HIGHLIGHT_COORDS.panels;
+        const r = $('svg-highlight-ring');
+        r.setAttribute('x', c.x); r.setAttribute('y', c.y); r.setAttribute('width', c.w); r.setAttribute('height', c.h);
+        $('comp-battery').style.opacity = sc.showBatt ? '1' : '0.18';
+        $('wire-batt').style.opacity = sc.showBatt ? '1' : '0.12';
+        $('comp-netmeter').style.opacity = sc.showGrid ? '1' : '0.15';
+        $('svg-grid-pole').style.opacity = sc.showGrid ? '1' : '0.15';
+        $('wire-grid').style.opacity = sc.showGrid && !isCut ? '1' : '0.12';
+        $('svg-powercut-badge').classList.toggle('hidden', !isCut);
+        $('svg-pole-light').setAttribute('fill', isCut ? '#E11D48' : '#10B981');
+
+        const fan = $('svg-fan'), acB = $('svg-ac-badge'), acL = $('svg-ac-label'), hSt = $('svg-home-status');
+        if (isCut && !sc.showBatt) {
+          fan.classList.remove('fan-on'); acB.setAttribute('fill', '#475569'); acL.textContent = '1.5T AC • OFF'; hSt.textContent = 'SAFETY PAUSE'; hSt.setAttribute('fill', '#FB7185');
+        } else if (isCut && sc.showBatt) {
+          fan.classList.add('fan-on'); acB.setAttribute('fill', '#A855F7'); acL.textContent = '1.5T AC • BACKUP'; hSt.textContent = 'LFP BATTERY ON'; hSt.setAttribute('fill', '#C084FC');
+        } else {
+          fan.classList.add('fan-on'); acB.setAttribute('fill', '#38BDF8'); acL.textContent = '1.5T AC • ON'; hSt.textContent = 'HOME RUNNING'; hSt.setAttribute('fill', '#34D399');
+        }
+      }
+
+      $('vid-big-play-btn').addEventListener('click', startPlayback);
+      $('vid-play-btn').addEventListener('click', () => { if (state.isPlaying) stopPlayback(); else startPlayback(); });
+      $('vid-replay-btn').addEventListener('click', () => { stopPlayback(); state.sceneIdx = 0; state.sceneElapsed = 0; startPlayback(); });
+      $('vid-prev-btn').addEventListener('click', () => { const p = state.isPlaying; stopPlayback(); if (state.sceneIdx > 0) state.sceneIdx--; state.sceneElapsed = 0; renderVideoStage(); if (p) startPlayback(); });
+      $('vid-next-btn').addEventListener('click', () => { const p = state.isPlaying; stopPlayback(); if (state.sceneIdx < 4) state.sceneIdx++; state.sceneElapsed = 0; renderVideoStage(); if (p) startPlayback(); });
+      $('upnext-now-btn').addEventListener('click', startNextStoryNow);
+      $('upnext-cancel-btn').addEventListener('click', stopPlayback);
+      $('autoplay-all-chk').addEventListener('change', (e) => { state.autoplayAll = e.target.checked; });
+      $('sim-powercut-btn').addEventListener('click', (e) => {
+        state.simPowerCut = !state.simPowerCut;
+        e.target.textContent = state.simPowerCut ? '⚡ Simulate Power Cut: ON' : '⚡ Simulate Power Cut: OFF';
+        e.target.classList.toggle('on', state.simPowerCut);
+        renderVideoStage();
+      });
+      $('vid-test-btn').addEventListener('click', () => {
+        playChime();
+        showToast('Chime played! Testing Hindi voiceover...');
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance('Namaste! Solar Chaupal mein aapka swagat hai.');
+            u.lang = 'hi-IN'; window._scUtterances.push(u); window.speechSynthesis.speak(u);
+          }
+        } catch (_) {}
+      });
+      document.querySelectorAll('.vlang-btn').forEach((b) => b.addEventListener('click', () => {
+        state.vlang = b.dataset.vlang;
+        document.querySelectorAll('.vlang-btn').forEach((x) => { x.className = x.dataset.vlang === state.vlang ? 'vlang-btn btn btn-sm btn-primary' : 'vlang-btn btn btn-sm btn-outline'; });
+      }));
+      document.querySelectorAll('.vid-rate-btn').forEach((b) => b.addEventListener('click', () => {
+        state.rate = Number(b.dataset.rate);
+        document.querySelectorAll('.vid-rate-btn').forEach((x) => { x.className = Number(x.dataset.rate) === state.rate ? 'vid-rate-btn btn btn-sm btn-primary' : 'vid-rate-btn btn btn-sm btn-outline'; });
+      }));
+      $('vid-mute-btn').addEventListener('click', (e) => {
+        state.muted = !state.muted;
+        e.target.textContent = state.muted ? '🔇 Muted' : '🔊 On';
+        if (state.muted) cancelSpeech();
+      });
+
+      // =====================================================================
+      // 9. CALCULATOR, 5 BRANDS & VENDORS DEALING WITH BRANDS NEARBY
+      // =====================================================================
+      document.querySelectorAll('.cmode-btn').forEach((b) => b.addEventListener('click', () => { state.cmode = b.dataset.cmode; renderCalculator(); }));
+      document.querySelectorAll('.stype-btn').forEach((b) => b.addEventListener('click', () => { state.stype = b.dataset.stype; renderCalculator(); }));
+      $('watt-slider').addEventListener('input', (e) => { state.watts = Number(e.target.value); $('watt-exact').value = state.watts; renderCalculator(); });
+      $('watt-exact').addEventListener('input', (e) => { const v = Math.max(1000, Math.min(10000, Number(e.target.value) || 1000)); state.watts = v; $('watt-slider').value = v; renderCalculator(); });
+      $('bill-slider').addEventListener('input', (e) => { state.bill = Number(e.target.value); renderCalculator(); });
+      $('emi-slider').addEventListener('input', (e) => { state.emiYears = Number(e.target.value); renderCalculator(); });
+      $('reset-app-btn').addEventListener('click', () => { state.appliances = DEFAULT_APPLIANCES.map((a) => ({ ...a })); renderCalculator(); });
+
+      function renderCalculator() {
+        const loc = getLoc(), kw = getActiveKw(), watts = Math.round(kw * 1000), isHybrid = state.stype === 'hybrid', battAdd = isHybrid ? 115000 : 0;
+
+        document.querySelectorAll('.cmode-btn').forEach((b) => {
+          const act = b.dataset.cmode === state.cmode;
+          b.style.background = act ? '#0F2922' : '#FFFFFF';
+          b.style.color = act ? '#FFFFFF' : '#0F172A';
+          b.style.borderColor = act ? '#0F2922' : '#E2E8F0';
+        });
+        $('cmode-size').classList.toggle('hidden', state.cmode !== 'size');
+        $('cmode-bill').classList.toggle('hidden', state.cmode !== 'bill');
+        $('cmode-appliances').classList.toggle('hidden', state.cmode !== 'appliances');
+
+        document.querySelectorAll('.stype-btn').forEach((b) => { b.className = b.dataset.stype === state.stype ? 'stype-btn btn btn-sm btn-primary' : 'stype-btn btn btn-sm btn-outline'; });
+        $('stype-note').textContent = isHybrid
+          ? 'Grid-Interactive DCR Hybrid qualifies for central subsidy on solar+inverter; 5 kWh Lithium battery (~₹1.15L) is separate.'
+          : 'On-Grid DCR unlocks full Central + State subsidies with fastest ~3.5-year payback.';
+
+        const pills = $('kw-pills');
+        pills.innerHTML = [1, 2, 3, 4, 5, 6, 8, 10].map((k) => `<button type="button" data-qkw="${k}" class="qkw-btn btn btn-sm ${state.watts === k * 1000 ? 'btn-primary' : 'btn-outline'}">${k} kW</button>`).join('');
+        pills.querySelectorAll('.qkw-btn').forEach((b) => b.addEventListener('click', () => { state.watts = Number(b.dataset.qkw) * 1000; $('watt-slider').value = state.watts; $('watt-exact').value = state.watts; renderCalculator(); }));
+
+        $('watt-slider-val').textContent = `${state.watts.toLocaleString('en-IN')} W (${(state.watts / 1000).toFixed(1).replace('.0', '')} kW)`;
+        $('bill-val').textContent = inr(state.bill);
+        $('bill-units').textContent = `~${Math.round(state.bill / loc.tariff)} units/mo`;
+
+        if (state.cmode === 'appliances') {
+          const list = $('appliances-list');
+          list.innerHTML = state.appliances.map((a, i) => `
+            <div class="card-soft" style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; font-size:12px;">
+              <div><strong>${a.name}</strong> <span style="color:#64748B;">(${a.watts}W)</span></div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" data-i="${i}" data-d="-1" class="aq-btn btn btn-outline btn-sm" style="padding:3px 9px;">−</button>
+                <strong style="min-width:18px; text-align:center;">${a.qty}</strong>
+                <button type="button" data-i="${i}" data-d="1" class="aq-btn btn btn-outline btn-sm" style="padding:3px 9px;">+</button>
+              </div>
+            </div>
+          `).join('');
+          list.querySelectorAll('.aq-btn').forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.i); state.appliances[i].qty = Math.max(0, Math.min(12, state.appliances[i].qty + Number(b.dataset.d))); renderCalculator(); }));
+          let peak = 0, daily = 0;
+          state.appliances.forEach((a) => { peak += a.watts * a.qty; daily += (a.watts * a.qty * a.hrs) / 1000; });
+          $('app-peak').textContent = `${peak.toLocaleString('en-IN')} W`;
+          $('app-daily').textContent = `${daily.toFixed(1)} kWh`;
+          $('app-kw').textContent = `${kw} kW`;
+        }
+
+        const med = getMedCost(kw), gross = med + battAdd;
+        const cSub = kw <= 1 ? 30000 : kw <= 2 ? 60000 : 78000;
+        const sSub = loc.statePerKw > 0 ? Math.min(loc.stateCap, Math.min(kw, loc.stateMaxKw) * loc.statePerKw) : 0;
+        const totSub = cSub + sSub, net = Math.max(0, gross - totSub);
+        const annSave = Math.round(kw * 1440 * loc.tariff), moSave = Math.round(annSave / 12);
+
+        $('calc-summary-title').textContent = `${kw} kW (${watts.toLocaleString('en-IN')} W) ${isHybrid ? 'Hybrid' : 'On-Grid'} Investment`;
+        $('calc-loc-tag').textContent = `${loc.name} • ${loc.discom.split('/')[0]}`;
+        $('kpi-gross').textContent = inr(gross);
+        $('kpi-roof').textContent = `~${Math.round(kw * 95)} sq ft • ~${Math.round(kw * 120)} units/mo`;
+        $('kpi-sub').textContent = inr(totSub);
+        $('kpi-sub-note').textContent = sSub > 0 ? `Central ${inr(cSub)} + State ${inr(sSub)}` : 'PM Surya Ghar Central DBT';
+        $('kpi-net').textContent = inr(net);
+        $('kpi-save-mo').textContent = `Saves ~${inr(moSave)}/mo (${inr(annSave)}/yr)`;
+        $('kpi-payback').textContent = `${(net / annSave).toFixed(1)} yrs`;
+        $('kpi-25yr').textContent = `25-Yr Savings: ${inr(annSave * 23.5 - net)}`;
+
+        // 7% EMI
+        $('emi-yr-lbl').textContent = `${state.emiYears} Years`;
+        const down = Math.round(net * 0.1), principal = net - down, r = 0.07 / 12, n = state.emiYears * 12;
+        const emi = principal > 0 ? Math.round((principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) : 0;
+        $('emi-down').textContent = inr(down);
+        $('emi-monthly').textContent = `${inr(emi)} / mo`;
+        $('emi-saved').textContent = `${inr(moSave)} / mo`;
+        $('emi-verdict').textContent = moSave >= emi ? `✓ Cash-Flow Positive! Monthly savings exceed EMI by ${inr(moSave - emi)}/mo.` : `Tip: Slide tenure to 7–10 years so bill savings fully cover EMI.`;
+
+        // 5 Brands
+        $('brands-heading').textContent = `5 Top Solar Brands for Your ${kw} kW ${isHybrid ? 'Hybrid' : 'On-Grid'} System`;
+        $('brand-pick-banner').innerHTML = !isHybrid
+          ? `<span class="pill pill-amber" style="align-self:flex-start;">Preferred Brand Suggestion</span><h3 style="font-size:17px;">Waaree Energies (Best Value • 22.8% TOPCon) &amp; Tata Power Solar (Top Service)</h3><p style="font-size:12.5px; color:#D1FAE5;">Waaree delivers top DCR efficiency with a 30-yr power warranty at sharp pricing, while Tata Power leads corporate after-sales service across NCR.</p>`
+          : `<span class="pill pill-amber" style="align-self:flex-start;">Preferred Hybrid Brand Suggestion</span><h3 style="font-size:17px;">Loom Solar (NCR Lithium Specialist) &amp; Vikram + Luminous / UTL</h3><p style="font-size:12.5px; color:#D1FAE5;">Loom Solar offers dedicated NCR Lithium kits from Faridabad HQ, while Luminous/UTL lead service reach in Haryana towns.</p>`;
+
+        $('brands-grid').innerHTML = BRANDS.map((b) => {
+          const bGross = Math.round(med * b.mult) + battAdd, bNet = Math.max(0, bGross - totSub);
+          const pick = (!isHybrid && b.id === 'waaree') || (isHybrid && b.id === 'loom');
+          return `
+            <article class="card stack-sm" style="${pick ? 'border:2px solid #F59E0B;' : ''}">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div><h3 style="font-size:16px; color:#0F2922;">${b.name}</h3><p style="font-size:12px; color:#64748B;">${b.panel} • ${b.eff}</p></div>
+                ${pick ? '<span class="pill pill-amber">★ Top Pick</span>' : ''}
+              </div>
+              <div class="card-soft">
+                <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#64748B;"><span>Gross: ${inr(bGross)}</span><span style="color:#059669; font-weight:700;">Subsidy: -${inr(totSub)}</span></div>
+                <div style="font-size:22px; font-weight:800; margin-top:2px;">${inr(bNet)} <span style="font-size:12px; font-weight:600; color:#64748B;">Net</span></div>
+                <div style="font-size:11.5px; font-weight:700; color:#065F46; margin-top:2px;">${b.service}</div>
+              </div>
+              <details class="card-soft" style="font-size:12px;">
+                <summary><span>What's Included vs Excluded in Package</span><span>▾</span></summary>
+                <div class="stack-sm" style="margin-top:8px; color:#334155;">
+                  <p>✓ <strong>Included:</strong> DCR Panels (${b.warranty}), ${b.inv}, 80-Micron Hot-Dip GI Structure, ACDB/DCDB Type-2 SPD, 3 Earthing Pits, UV Copper Cables, Install &amp; Net-Metering Liaison.</p>
+                  ${isHybrid ? '<p>✓ <strong>Battery:</strong> 5 kWh LiFePO4 Lithium Pack.</p>' : ''}
+                  <p style="color:#BE123C;">• <strong>Excluded:</strong> Elevated pergola &gt;6 ft, DISCOM load enhancement fee, extra cable &gt;15m.</p>
+                </div>
+              </details>
+              <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Official Brand Website ↗</a>
+            </article>
+          `;
+        }).join('');
+
+        // Vendors Dealing with Brands Nearby
+        const nearby = VENDORS.filter((v) => v.hub === loc.hub);
+        $('vendors-heading').textContent = `Vendors Dealing with Brands Nearby — ${loc.name} (${loc.discom.split('/')[0]})`;
+        const vGrid = $('vendors-grid');
+        vGrid.innerHTML = nearby.map((v) => `
+          <article class="card stack-sm">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div><h3 style="font-size:15.5px; color:#0F2922;">${v.name}</h3><p style="font-size:12px; color:#64748B;">📍 ${v.area}</p></div>
+              <span class="pill pill-emerald">Verify on Portal</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${v.brands.map((b) => `<span style="font-size:11px; font-weight:700; background:#FAF9F5; border:1px solid #E2E8F0; padding:3px 8px; border-radius:8px;">${b}</span>`).join('')}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:8px; border-top:1px solid #F1F5F9;">
+              <a href="tel:${v.phone.replace(/[^0-9+]/g, '')}" class="btn btn-emerald btn-sm">📞 ${v.phone}</a>
+              ${v.url ? `<a href="${v.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Website ↗</a>` : ''}
+              <button type="button" data-vname="${v.name}" class="aud-v-btn btn btn-amber btn-sm" style="margin-left:auto;">Audit Quote →</button>
+            </div>
+          </article>
+        `).join('');
+        vGrid.querySelectorAll('.aud-v-btn').forEach((b) => b.addEventListener('click', () => {
+          $('aud-vendor').value = b.dataset.vname;
+          $('audit-subtitle').textContent = `Auditing quote from ${b.dataset.vname} for ${loc.name}.`;
+          switchSection('audit');
+        }));
+      }
+
+      // =====================================================================
+      // 10. AC ON BATTERY SIMULATOR
+      // =====================================================================
+      document.querySelectorAll('.sim-ac-btn').forEach((b) => b.addEventListener('click', () => { state.simAc = Number(b.dataset.ac); renderBatterySim(); }));
+      document.querySelectorAll('.sim-inv-btn').forEach((b) => b.addEventListener('click', () => { state.simInv = Number(b.dataset.inv); renderBatterySim(); }));
+      $('sim-ess').addEventListener('input', (e) => { state.simEss = Number(e.target.value); renderBatterySim(); });
+      $('sim-chem').addEventListener('change', (e) => { state.simChem = e.target.value; renderBatterySim(); });
+
+      function renderBatterySim() {
+        document.querySelectorAll('.sim-ac-btn').forEach((b) => { b.className = Number(b.dataset.ac) === state.simAc ? 'sim-ac-btn btn btn-sm btn-primary' : 'sim-ac-btn btn btn-sm btn-outline'; });
+        document.querySelectorAll('.sim-inv-btn').forEach((b) => { b.className = Number(b.dataset.inv) === state.simInv ? 'sim-inv-btn btn btn-sm btn-primary' : 'sim-inv-btn btn btn-sm btn-outline'; });
+        $('sim-ess-val').textContent = `${state.simEss} W`;
+
+        const loadW = state.simEss + state.simAc * 1500;
+        const invOver = loadW > state.simInv * 800;
+        const cap = state.simChem === 'lfp10' ? 10 : state.simChem === 'lfp5' ? 5 : 7.2;
+        const usable = state.simChem === 'tubular' ? cap * 0.5 : cap * 0.8;
+        const hrs = (usable * 1000) / loadW;
+
+        let stress = 'Safe', bg = '#ECFDF5', bc = '#A7F3D0', tc = '#065F46', life = '10–12 yrs', tips = 'Gentle discharge rate. Your battery will easily deliver long life.';
+        if (state.simChem === 'tubular') {
+          if (state.simAc === 0) { life = '4–5 yrs'; tips = 'Tubular handles essential fans & lights well. Top up distilled water every 3 months.'; }
+          else { stress = 'Heavy Stress'; bg = '#FFF1F2'; bc = '#FECDD3'; tc = '#9F1239'; life = '1.5–2.5 yrs'; tips = 'Running a 1.5T AC on Tubular Lead-Acid overheats plates and halves life. Switch to LiFePO4 Lithium.'; }
+        } else {
+          const cRate = loadW / (cap * 1000);
+          if (cRate > 0.45) { stress = 'Heavy Stress'; bg = '#FFF1F2'; bc = '#FECDD3'; tc = '#9F1239'; life = '5–6 yrs'; tips = 'High draw for 5 kWh pack. Upgrade to 10 kWh LiFePO4 or run 1 AC at 26°C Eco Mode.'; }
+          else if (cRate > 0.25) { stress = 'Moderate'; bg = '#FFFBEB'; bc = '#FDE68A'; tc = '#92400E'; life = '8–10 yrs'; tips = 'Good match for 2–3 hr NCR power cuts. Set AC to 26°C Eco Mode for extra runtime.'; }
+        }
+
+        $('sim-hours').textContent = `${hrs.toFixed(1)} hrs`;
+        $('sim-watts').textContent = `Load: ${loadW.toLocaleString('en-IN')} W`;
+        $('sim-usable').textContent = `Usable: ${usable.toFixed(1)} kWh`;
+        $('sim-stress').textContent = stress;
+        $('sim-stress-box').style.background = bg; $('sim-stress-box').style.borderColor = bc; $('sim-stress-box').style.color = tc;
+        $('sim-life').textContent = life;
+        $('sim-inv-warn').textContent = invOver ? `⚠ Exceeds ${state.simInv} kVA!` : `${state.simInv} kVA Safe`;
+        $('sim-inv-warn').style.color = invOver ? '#E11D48' : '#059669';
+        $('sim-tips-box').style.background = bg; $('sim-tips-box').style.borderColor = bc; $('sim-tips-box').style.color = tc;
+        $('sim-tips-text').textContent = tips;
+      }
+
+      // =====================================================================
+      // 11. 100-POINT QUOTE AUDITOR & REPORT DOWNLOAD
+      // =====================================================================
+      function renderAudit() {
+        const loc = getLoc(), list = $('audit-checklist');
+        list.innerHTML = state.auditChecks.map((c, i) => `
+          <label class="card-soft" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; font-size:12.5px; font-weight:600; cursor:pointer;">
+            <span>${i + 1}. ${c.label}</span>
+            <input type="checkbox" data-ci="${i}" ${c.checked ? 'checked' : ''} class="aud-chk" />
+          </label>
+        `).join('');
+        list.querySelectorAll('.aud-chk').forEach((el) => el.addEventListener('change', () => { state.auditChecks[Number(el.dataset.ci)].checked = el.checked; updateAuditScore(); }));
+        $('aud-loc-note').textContent = `Benchmarked for ${loc.name} (${loc.discom.split('/')[0]})`;
+        updateAuditScore();
+      }
+
+      function updateAuditScore() {
+        const score = state.auditChecks.filter((c) => c.checked).length * 10;
+        const missing = state.auditChecks.filter((c) => !c.checked);
+        const arc = $('aud-arc');
+        arc.style.strokeDashoffset = 263.89 - (score / 100) * 263.89;
+        arc.style.stroke = score >= 85 ? '#059669' : score >= 60 ? '#F59E0B' : '#E11D48';
+        $('aud-score').textContent = score;
+        const vEl = $('aud-verdict');
+        vEl.textContent = score >= 85 ? 'Safe to Sign' : score >= 60 ? 'Negotiate Missing Items' : 'High Risk';
+        vEl.className = score >= 85 ? 'pill pill-emerald' : score >= 60 ? 'pill pill-amber' : 'pill pill-rose';
+
+        $('aud-findings').innerHTML = missing.length === 0
+          ? `<div style="background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; padding:12px; border-radius:12px; font-size:13px; font-weight:700;">✓ All 10 essential safety, subsidy &amp; warranty checkpoints are covered!</div>`
+          : missing.map((m) => `<div style="background:${m.critical ? '#FFF1F2' : '#FFFBEB'}; border:1px solid ${m.critical ? '#FECDD3' : '#FDE68A'}; color:${m.critical ? '#9F1239' : '#92400E'}; padding:10px 12px; border-radius:12px; font-size:12px;"><strong>${m.critical ? 'Red Flag Missing:' : 'Clarify in Writing:'}</strong> ${m.label}</div>`).join('');
+      }
+
+      function downloadReport() {
+        if (!state.pinValid) { showToast('Please fix your 6-digit Pin Code before downloading.'); return; }
+        const loc = getLoc(), kw = getActiveKw(), med = getMedCost(kw);
+        const score = state.auditChecks.filter((c) => c.checked).length * 10;
+        const vendor = $('aud-vendor').value.trim() || 'Not specified';
+        const price = Number($('aud-price').value) || 0;
+        const txt = [
+          'SOLAR CHAUPAL — PERSONALIZED SOLAR REPORT',
+          '=========================================',
+          `Location: ${loc.name}, ${loc.state} (${loc.discom}) | Pin: ${state.pin}`,
+          `Selected System: ${kw} kW ${state.stype === 'hybrid' ? 'Hybrid' : 'On-Grid'} (NCR Benchmark: ${inr(med)})`,
+          `Audited Vendor: ${vendor} | Quoted Price: ${inr(price)} | Trust Score: ${score}/100`,
+          '',
+          'MISSING ITEMS TO DEMAND IN WRITING:',
+          ...state.auditChecks.filter((c) => !c.checked).map((c) => `- ${c.label}`),
+          '',
+          'Verify active vendor empanelment at https://pmsuryaghar.gov.in/',
+        ].join('\n');
+        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `Solar-Chaupal-Report-${loc.id}-${state.pin}.txt`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Summary Report (.txt) downloaded!');
+      }
+      $('download-report-btn').addEventListener('click', downloadReport);
+      $('calc-download-btn').addEventListener('click', downloadReport);
+
+      // =====================================================================
+      // 12. CLEANING (COMING SOON) & SUPPORT
+      // =====================================================================
+      $('clean-kw').addEventListener('input', renderCleaning);
+      function renderCleaning() {
+        const kw = Number($('clean-kw').value) || 3, loc = getLoc();
+        const lostU = Math.round(kw * 1440 * 0.18), lostInr = Math.round(lostU * loc.tariff);
+        $('clean-kw-val').textContent = `${kw} kW`;
+        $('dust-loss-units').textContent = `~${lostU.toLocaleString('en-IN')} units wasted / year`;
+        $('dust-loss-inr').textContent = `${inr(lostInr)} / yr`;
+        $('care-loc').value = `${loc.name} (${state.pin || loc.repPin})`;
+
+        const plans = [
+          { t: 'One-Time Wash', p: `${inr(kw <= 3 ? 390 : kw * 120)} – ${inr(kw <= 3 ? 500 : kw * 150)}`, u: '/ visit', l: ['Soft nylon brush + plain water', 'Early-morning thermal-safe wash', 'Before/after WhatsApp photo proof'] },
+          { t: 'Annual Cleaning AMC', p: `${inr(Math.max(2200, kw * 600))} – ${inr(Math.max(3800, kw * 950))}`, u: '/ year', l: ['6–24 scheduled dust-removal visits', 'Zero harsh detergents', 'Priority monsoon & dust-storm slots'] },
+          { t: 'Preventive Health Check', p: '₹800 – ₹1,500', u: '/ visit', l: ['Inverter fault & voltage log check', 'MC4 connector & earthing check', 'Generation vs NCR benchmark audit'] },
+        ];
+        $('clean-plans-grid').innerHTML = plans.map((p) => `
+          <article class="card stack-sm">
+            <span class="pill pill-purple" style="align-self:flex-start;">Tentative • Coming Soon</span>
+            <h3 style="font-size:16px; color:#0F2922;">${p.t}</h3>
+            <div class="card-soft"><strong style="font-size:19px;">${p.p}</strong> <span style="font-size:11.5px; color:#64748B;">${p.u}</span></div>
+            <div style="font-size:12.5px; color:#475569;" class="stack-sm">${p.l.map((x) => `<p>✓ ${x}</p>`).join('')}</div>
+          </article>
+        `).join('');
+      }
+
+      $('care-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = 'SC-AMC-' + Math.floor(1000 + Math.random() * 9000);
+        $('care-id').textContent = id;
+        $('care-done-msg').textContent = `Thank you, ${$('care-name').value.trim()}! Reserved "${$('care-plan').value}" for ${getLoc().name} (${state.pin}).`;
+        $('care-form').classList.add('hidden');
+        $('care-done').classList.remove('hidden');
+        showToast(`Priority Waitlist Ticket ${id} created!`);
+      });
+
+      $('sup-cfg-hours').textContent = CONFIG.SUPPORT_HOURS;
+      $('sup-cfg-wa').textContent = CONFIG.SUPPORT_WHATSAPP;
+      $('foot-wa').textContent = CONFIG.SUPPORT_WHATSAPP;
+      $('sup-cfg-email').textContent = CONFIG.SUPPORT_EMAIL;
+      $('sup-cfg-email').href = `mailto:${CONFIG.SUPPORT_EMAIL}`;
+
+      $('helplines-grid').innerHTML = HELPLINES.map((h) => `
+        <div class="card stack-sm">
+          <strong style="font-size:14px; color:#0F2922;">${h.name}</strong>
+          <p style="font-size:12px; color:#64748B;">${h.area}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${h.phones.map((p) => `<a href="tel:${p.replace(/[^0-9+]/g, '')}" class="btn btn-sm" style="background:#ECFDF5; color:#065F46; border-color:#A7F3D0; font-family:monospace;">📞 ${p}</a>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      $('faq-list').innerHTML = FAQS.map((f, i) => `
+        <details class="card-soft" ${i === 0 ? 'open' : ''}>
+          <summary style="font-size:13.5px; color:#0F2922;"><span>${f.q}</span><span>▾</span></summary>
+          <p style="font-size:13px; color:#475569; margin-top:8px;">${f.a}</p>
+        </details>
+      `).join('');
+
+      $('sup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = 'SC-SUP-' + Math.floor(1000 + Math.random() * 9000);
+        $('sup-ticket-id').textContent = id;
+        $('sup-done-msg').textContent = `Thank you, ${$('sup-name').value.trim()}. Your "${$('sup-topic').value}" ticket is logged for ${getLoc().name} (${state.pin}).`;
+        $('sup-form').classList.add('hidden');
+        $('sup-done').classList.remove('hidden');
+        showToast(`Support Ticket ${id} generated!`);
+      });
+
+      $('copy-sup-btn').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = `${$('sup-ticket-id').textContent} — ${$('sup-done-msg').textContent}`;
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast('Ticket details copied!'); } catch (_) { showToast('Ticket ready.'); }
+        document.body.removeChild(ta);
+      });
+
+      // =====================================================================
+      // 13. MASTER RENDER & INIT
+      // =====================================================================
+      function renderAll() {
+        renderContextBar();
+        renderSystemsTab();
+        renderStoryCards();
+        renderVideoStage();
+        renderCalculator();
+        renderBatterySim();
+        renderAudit();
+        renderCleaning();
+      }
+      renderAll();
+    });
+  </script>
+</body>
+</html>
